@@ -31,6 +31,30 @@ export interface ServiceGuideDetail {
 
 // Source, review date and transaction classification come from the same service record.
 export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>> = {
+  'yellow-card': {
+    whoMayAvail: 'Ayon sa gabay ng lungsod, maaaring mag-apply ang mga rehistradong botante ng Makati, naninirahan man sila sa lungsod o hindi. Kasama rin ang mga empleyado at retiradong empleyado ng pamahalaang lungsod, empleyado ng pambansang pamahalaan na nakatalaga rito, mga pamilyang nailipat ng tirahan at nasa talaan ng MSWD, at mga residential care facility na inirekomenda ng MSWD.',
+    requirements: [
+      { item: 'Voter’s certificate mula sa COMELEC Makati kung botante ang batayan ng aplikasyon.' },
+      { item: 'Updated PhilHealth Member Data Record (MDR). Para sa family card, dapat nakalista ang mga benepisyaryo. Para sa senior o permanent card, nakalista ang PhilHealth ID o MDR.' },
+      { item: 'Ayon sa kategorya sa PhilHealth: resibo ng bayad para sa self-employed, certificate of employment o pinakahuling payslip para sa private employee, o updated acknowledgement receipt mula sa MSWD para sa PhilHealth ng Masa.' },
+      { item: 'Para sa bagong aplikante: birth certificate mula sa PSA o local civil registry, marriage certificate kung kasal, at sertipiko mula sa barangay na tinitirhan.' },
+      { item: 'Para sa family card: birth certificate ng bawat dependent at school ID ng dependent na nag-aaral sa Makati.' },
+      { item: 'Para sa senior: White Card at Makatizen Card. Para sa permanent senior card ng wala pang 80 taong gulang, nakalista rin ang land title certificate at updated na resibo ng buwis sa ari-arian sa pangalan ng aplikante.' },
+      { item: 'Para sa retiradong empleyado ng lungsod: service record mula sa HRDO. Para sa empleyado ng lungsod o ng pambansang pamahalaan na nakatalaga rito: certificate of employment at employee ID kung mayroon.' },
+      { item: 'Para sa nailipat ng tirahan: relocation certificate o endorsement mula sa MSWD.' },
+    ],
+    steps: [
+      'Magsimula sa satellite office ng Makati Action Center (MAC) sa inyong barangay. Hingin sa coordinator ang form at checklist para sa uri ng card na kukunin.',
+      'Isumite sa MAC ang form at mga dokumentong angkop sa inyong aplikasyon. Maaaring may pagbisita sa bahay. Kung may kulang o hindi mabasa, sa MAC ibabalik ang aplikasyon.',
+      'Susuriin ng Makati Health Program ang aplikasyon. Kapag naaprubahan na ang card, ipapasa ito sa MAC. Sundin ang tagubilin ng coordinator sa pagkuha o paghahatid.',
+    ],
+    fees: [{ label: 'Pag-apply at pag-isyu ng Yellow Card', amount: 'Libre ayon sa gabay ng lungsod' }],
+    processingTime: 'Nakalista ang 30 minuto para sa pagsusuri ng MHP, isang araw para sa paghahanda at pag-apruba, 15 minuto para sa pagpapasa sa MAC at isang araw para sa pag-release. Walang nakasaad na kabuuang tagal kasama ang pagbisita sa bahay.',
+    notes: [
+      'Para sa follow-up, nakalista sa gabay ang Makati Health Program Office sa ground floor ng New Building, Makati City Hall, J.P. Rizal Street, Poblacion. Tumawag sa (02) 8870-1658 o (02) 8870-1659.',
+      'Kasama sa gabay ng lungsod ang subsidized na serbisyo sa Ospital ng Makati, mga barangay health center at lying-in clinic. Itanong sa pasilidad kung aling serbisyo ang sakop ng inyong card.',
+    ],
+  },
   'senior-blu-card': {
     whoMayAvail: 'Ayon sa charter, para sa benepisyo sa ilalim ng Makatizen ID, kailangang edad 60 pataas, residente ng Makati nang hindi bababa sa dalawang taon, at aktibong botante sa Makati.',
     requirements: [
@@ -1622,14 +1646,14 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
     verification: 'verified',
     sourceLabel: 'Makati Health Plus Program — Issuance of MHP Card / Yellow Card',
     sourceUrl: 'https://www.makati.gov.ph/assets/uploads/staticmenu/docs/1715048169416.pdf',
-    lastVerified: '2026-10-04',
+    lastVerified: '2026-11-29',
     classification: 'Complex',
     transactionType: 'G2C',
     whoMayAvail:
       'The official Makati Health Plus guide lists seven eligible categories: (1) registered voters and actual Makati residents; (2) registered Makati voters who are non-residents; (3) Makati City Government employees; (4) national government employees assigned in the City Government of Makati; (5) retired Makati City Government employees; (6) relocated residents in the Makati Social Welfare Department database; and (7) residential care facilities endorsed by MSWD.',
     requirements: [
       { item: 'Voter’s Certificate for voter-based applicant categories', whereToSecure: 'COMELEC Makati' },
-      { item: 'Updated PhilHealth Member Data Record (MDR); family-card applicants should have beneficiaries reflected', whereToSecure: 'PhilHealth' },
+      { item: 'Updated PhilHealth Member Data Record (MDR) for solo or family cards; list beneficiaries for a family card. The senior and permanent checklists accept a PhilHealth ID or MDR', whereToSecure: 'PhilHealth' },
       { item: 'Official receipt of PhilHealth payment for self-employed PhilHealth applicants, when applicable', whereToSecure: 'PhilHealth' },
       { item: 'Certificate of Employment or latest payslip for applicants under the private PhilHealth category, when applicable', whereToSecure: 'Employer' },
       { item: 'Updated acknowledgement receipt for PhilHealth ng Masa, when applicable', whereToSecure: 'Makati Social Welfare Department' },
@@ -1645,18 +1669,18 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
       { item: 'Relocation Certificate or MSWD endorsement for relocatee applicants', whereToSecure: 'Makati Social Welfare Department' },
     ],
     steps: [
-      'Identify the applicant/card type that applies to you and prepare the corresponding official checklist.',
-      'Accomplish the Makati Health Plus application form and submit the documentary requirements through the Makati Health Plus / Makati Action Center workflow.',
+      'Start at your barangay Makati Action Center (MAC) satellite office. Ask the coordinator for the application form and checklist for your card type.',
+      'Return the completed form and the documents for your category to MAC. For a family card, check that your PhilHealth MDR lists your beneficiaries.',
       'The city reviews the requirements and may conduct home visitation or return an incomplete/illegible application for completion.',
       'After validation, Makati Health Plus prepares and prints the Yellow Card and dependent list for family cards, then routes the application for approval.',
       'The approved card is endorsed to the Makati Action Center for distribution; follow the claim/delivery instruction issued for your application.',
     ],
     fees: [{ label: 'Yellow Card application / issuance', amount: 'None' }],
     processingTime:
-      'The official guide lists 30 minutes for review/assessment, 1 day for preparation/printing and approval, 15 minutes for endorsement to the Makati Action Center, and 1 day for release. Home visitation, incomplete requirements and queueing can extend the end-to-end turnaround.',
+      'The guide allows 30 minutes for MHP review, one day for preparation and approval, 15 minutes for endorsement to MAC and one day for release. It gives no total wait for the home visit or a complete application.',
     notes: [
-      'Benefit: subsidized healthcare services at Ospital ng Makati, Makati barangay health centers and lying-in clinics for qualified beneficiaries.',
-      'Makati Health Plus Program Office: Ground Floor, New Building, Makati City Hall, J.P. Rizal St., Poblacion, Makati City.',
+      'The city guide lists subsidized care at Ospital ng Makati, barangay health centers and lying-in clinics. Ask the facility which services your card covers.',
+      'For follow-up, the guide lists the Makati Health Program Office on the Ground Floor, New Building, Makati City Hall, J.P. Rizal St., Poblacion, Makati City.',
       'Official inquiry/follow-up numbers in the current guide: (02) 8870-1658 and (02) 8870-1659. The guide also lists mhpdepartment@gmail.com for feedback and hd-mhp@makati.gov.ph for complaints.',
       'The checklist varies by applicant and card type. Documents above are tagged by applicability rather than presented as requirements for every applicant.',
     ],

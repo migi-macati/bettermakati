@@ -3243,3 +3243,20 @@ for (const language of ['en', 'fil']) {
     });
   }
 }
+
+for (const language of ['en', 'fil']) {
+  test(`Yellow Card intake and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/yellow-card');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Magsimula sa satellite office ng Makati Action Center (MAC) sa inyong barangay'
+      : 'Start at your barangay Makati Action Center (MAC) satellite office');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Walang nakasaad na kabuuang tagal'
+      : 'It gives no total wait');
+    await expect(guide).toContainText('8870-1658');
+    await expect(guide).toContainText('8870-1659');
+    await expect(guide.locator('a[href$="/1715048169416.pdf"]').first()).toHaveAttribute('href', /^https:\/\/www\.makati\.gov\.ph\//);
+  });
+}
