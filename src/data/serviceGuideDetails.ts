@@ -31,6 +31,24 @@ export interface ServiceGuideDetail {
 
 // Source, review date and transaction classification come from the same service record.
 export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>> = {
+  'pwd-id': {
+    sourceLabel: 'Citizen’s Charter ng Makati (2023), pahina 496–498',
+    whoMayAvail: 'Mga Pilipinong may kapansanan na naninirahan sa Makati.',
+    requirements: [
+      { item: 'Tatlong litrato na 1×1 at isang 2×2 ang nakalista sa gabay ng lungsod.' },
+      { item: 'Barangay certificate of residency', whereToSecure: 'Barangay hall sa inyong lugar' },
+      { item: 'Application form at certification of disability form', whereToSecure: 'Satellite office ng Makati Action Center (MAC) sa inyong barangay' },
+      { item: 'Nakalista sa gabay ng lungsod ang medical certificate o medical abstract mula sa lisensiyadong doktor. Ayon sa NCDA Administrative Order 001 (2026), maaaring magbigay ang PDAO ng sertipiko kung nakikita ang kapansanan. Tumawag muna sa PDAO bago gumastos para sa dokumentong medikal.' },
+    ],
+    steps: [
+      'Kunin sa satellite office ng MAC sa inyong barangay ang mga form at kasalukuyang checklist. Doon din isumite ang aplikasyon.',
+      'Susuriin ng MAC ang mga dokumento, bibisita sa bahay at ipapasa ang aplikasyon sa lungsod. Susuriin ito ng PDAO. Kung may kulang, ibabalik ito sa MAC.',
+      'Kapag aprubado na, ihahatid ng MAC ang ID at booklet. Para sa follow-up, tumawag sa PDAO sa (02) 8870-1638 o pumunta sa ground floor ng Building 1, Makati City Hall.',
+    ],
+    fees: [{ label: 'Pag-apply at pag-isyu', amount: 'Libre ayon sa gabay ng lungsod' }],
+    processingTime: 'Nakalista ang 30 minuto para sa pagsusuri ng PDAO, isang araw para sa paghahanda at pag-apruba, sampung minuto para sa pagpapasa sa MAC at isang araw para sa pag-release. Walang nakasaad na tagal para sa pagbisita sa bahay.',
+    notes: ['Unti-unting ipinapatupad ang pambansang unified ID. Itanong sa PDAO kung anong proseso ang ginagamit ngayon sa Makati.'],
+  },
   'yellow-card': {
     whoMayAvail: 'Ayon sa gabay ng lungsod, maaaring mag-apply ang mga rehistradong botante ng Makati, naninirahan man sila sa lungsod o hindi. Kasama rin ang mga empleyado at retiradong empleyado ng pamahalaang lungsod, empleyado ng pambansang pamahalaan na nakatalaga rito, mga pamilyang nailipat ng tirahan at nasa talaan ng MSWD, at mga residential care facility na inirekomenda ng MSWD.',
     requirements: [
@@ -2475,28 +2493,26 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
   },
   'pwd-id': {
     verification: 'partial',
-    sourceLabel: 'Makati Social Welfare Department Citizen’s Charter — Application for PWD ID',
-    sourceUrl: 'https://www.makati.gov.ph/assets/uploads/downloads/2/481/pdf/Makati%20Social%20Welfare%20Department.pdf',
-    lastVerified: '2026-09-23',
-    classification: 'Simple',
+    sourceLabel: 'Makati Citizen’s Charter (2023), pp. 496–498',
+    sourceUrl: 'https://makati-eboss.ph/files/references/Makati%20Citizens%20Charter%202023.pdf#page=496',
+    lastVerified: '2026-12-02',
+    classification: 'Complex',
     transactionType: 'G2C',
-    whoMayAvail: 'Persons with disability applying for a Makati PWD ID.',
+    whoMayAvail: 'Filipino citizens with disabilities who live in Makati.',
     requirements: [
-      { item: 'Six 1x1 ID pictures', whereToSecure: 'Applicant' },
-      { item: 'Medical Certificate or Medical Abstract', whereToSecure: 'Clinic or hospital' },
-      { item: 'Barangay Certificate of Residency', whereToSecure: 'Barangay hall of place of residence' },
-      { item: 'Certification on Disability', whereToSecure: 'PDAO / Makati Social Welfare Department' },
-      { item: 'PWD ID application form', whereToSecure: 'PDAO / Makati Social Welfare Department' },
+      { item: 'Three 1×1 photos and one 2×2 photo, as listed in the city guide.' },
+      { item: 'Barangay certificate of residency', whereToSecure: 'Your barangay hall' },
+      { item: 'Application and disability certification forms', whereToSecure: 'Barangay Makati Action Center (MAC) satellite office' },
+      { item: 'The city checklist lists a medical certificate or abstract from a licensed physician. Under NCDA Administrative Order 001 (2026), PDAO can certify an apparent disability. Call PDAO before paying for medical documentation.' },
     ],
     steps: [
-      'Submit the complete requirements through the barangay MAC coordinator or the current PDAO/MSWD receiving channel.',
-      'Wait for validation of the applicant and assessment of the documents.',
-      'The application is endorsed for approval by the office head.',
-      'Claim the PWD ID and booklet when released.',
+      'Ask your barangay MAC satellite office for the forms and current checklist. Submit your completed application there.',
+      'MAC reviews the documents, conducts a home visit and forwards the application to the city. PDAO reviews it and returns incomplete applications to MAC.',
+      'Once approved, MAC delivers the ID and booklet. For follow-up, call PDAO at (02) 8870-1638, or visit the ground floor of Building 1, Makati City Hall.',
     ],
-    fees: [{ label: 'Application and issuance', amount: 'None stated in the cited Citizen’s Charter' }],
-    processingTime: 'The cited charter lists up to 2 days for validation, then about 1 hour 15 minutes for assessment, approval and release, excluding queue and any current process changes.',
-    notes: ['The cited city charter is not newly issued. Confirm the current receiving channel and documentary list with PDAO/MSWD before visiting.'],
+    fees: [{ label: 'Application and issuance', amount: 'Free under the city guide' }],
+    processingTime: 'The guide lists 30 minutes for PDAO review, one day for preparation and approval, ten minutes for endorsement and one day for release. It gives no time for the home visit.',
+    notes: ['The national unified ID is being introduced in phases. Ask PDAO which procedure currently applies in Makati.'],
   },
   'senior-blu-card': {
     verification: 'partial',

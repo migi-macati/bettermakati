@@ -3260,3 +3260,15 @@ for (const language of ['en', 'fil']) {
     await expect(guide.locator('a[href$="/1715048169416.pdf"]').first()).toHaveAttribute('href', /^https:\/\/www\.makati\.gov\.ph\//);
   });
 }
+
+for (const language of ['en', 'fil']) {
+  test(`PWD ID preparation and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/pwd-id');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? 'Tatlong litrato na 1×1 at isang 2×2' : 'Three 1×1 photos and one 2×2 photo');
+    await expect(guide).toContainText('8870-1638');
+    await expect(guide).toContainText('NCDA Administrative Order 001 (2026)');
+    await expect(guide.locator('a[href$="/1715048740242.pdf"]').first()).toBeVisible();
+  });
+}
