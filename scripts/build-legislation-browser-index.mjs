@@ -51,7 +51,8 @@ const years = [
 
 const browserIndex = {
   schemaVersion: 1,
-  generatedAt: new Date().toISOString(),
+  // Date the archive revision, so unrelated builds preserve its cache validator.
+  generatedAt: normalized.generatedAt || normalized.scope?.sourceCapturedAt || sourceDate,
   sourceDate,
   sourceSnapshot: normalized.scope?.sourceSnapshot || null,
   archiveUrl: archiveSource.archiveUrl || null,

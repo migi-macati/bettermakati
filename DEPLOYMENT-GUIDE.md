@@ -2,6 +2,18 @@
 
 This guide covers deploying your local government website to various platforms, with a focus on Vercel (recommended) and other alternatives.
 
+## BetterMakati outage recovery and offline restore
+
+Keep the better-makati team on Hobby. At the November 24, 2026 cutoff the team had used 1,006,984 CDN requests against its one-million allowance. Earlier 75% and 90% warnings went unaddressed. Vercel warned of a pause at 18:43 Manila time. Both public sites subsequently returned HTTP 402 DEPLOYMENT_DISABLED. A team-level total establishes the overage. Identifying the cause of the single-day spike still requires dated traffic breakdowns.
+
+Review the shared 30-day Usage window, daily buckets, one- and seven-day rates, and all Hobby balances. At 50% or sustained/projected growth above 20,000 requests per day, investigate and forecast using expiring daily buckets. At 60% or a forecast of 75% within seven days, notify the owner and freeze nonessential builds and production testing. At 75% pause discretionary releases. At 90% urgently report remaining headroom, aging and recovery options. Any provider pause warning takes precedence. When current usage is unavailable, record the missing dimensions and get a dated Usage screenshot. Check each public homepage once per relevant run. Once below every limit, the owner can request manual unpause at [Vercel Help](https://vercel.com/help) with team name, current balances and measured mitigations. After restoration check both hosts and the exact production SHA.
+
+For offline recovery, check out the release SHA and install its lockfile with `npm ci`. Run `npm run build`. Outside the build directory, retain the commit, Node/npm versions, a SHA-256 file manifest and an archive of `dist/`. Restore into an empty local directory. Verify each file against the manifest and compare the filename list. Serve assets with the production SPA fallback and exercise direct links, language selection and navigation. Keep credentials, environment files and private submissions out of the static backup. Rebuild from that SHA and compare the file manifests. The legislation index uses the normalized archive revision timestamp so unrelated builds leave its bytes stable.
+
+December 3 offline drill on the service-guide branch restored 687 files (23,739,614 bytes). The largest asset was 4,918,733 bytes. All restored hashes matched. Navigation from concern finder to PWD ID passed in both languages on mobile and desktop. The unpatched rebuild changed only the legislation index generation timestamp. The corrected generator reproduced both full and service-search indexes across two builds, preserving all 11,355 records.
+
+[Cloudflare Pages Free](https://developers.cloudflare.com/pages/platform/limits/) allows 20,000 files, 25 MiB per asset and 500 builds per month. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) lists a 1 GB published site and a soft 100 GB monthly bandwidth limit. The measured static files fit those size thresholds. Static copying does not restore the nine API handlers, protected civic writes, production redirects, headers or cache rules. Test behavior offline using fixtures before evaluating an authorized migration. No standby site or DNS change is authorized. Reassess availability and provider terms with the owner before activation.
+
 ## 🌟 Recommended: Deploy to Vercel
 
 Vercel is the recommended platform for local government websites because it offers:

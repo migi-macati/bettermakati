@@ -37,6 +37,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify repeatable legislation index bytes
+        run: |
+          sha256sum public/data/makati-legislation-index.json src/data/serviceLegislation.generated.json > "$RUNNER_TEMP/legislation.sha256"
+          npm run build:legislation-index
+          sha256sum --check "$RUNNER_TEMP/legislation.sha256"
+
   browser-smoke:
     needs: build
     runs-on: ubuntu-24.04
