@@ -1152,7 +1152,7 @@ test('Saan Ako Lalapit common need reaches the structured PWD guide', async ({ p
   await expect(page).toHaveURL(/\/services\/guide\/pwd-id$/);
   await expect(page.getByText('Partially verified')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Requirements' })).toBeVisible();
-  await expect(page.getByText('Six 1x1 ID pictures', { exact: true })).toBeVisible();
+  await expect(page.getByText('Three 1×1 photos and one 2×2 photo, as listed in the city guide.', { exact: true })).toBeVisible();
 });
 
 test('ecosystem handoffs are mobile-safe with usable touch targets', async ({ page }) => {
