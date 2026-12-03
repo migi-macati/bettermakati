@@ -1078,7 +1078,7 @@ test('city and barangay long-tail guides expose current transaction details', as
   await expect(page.getByText(/EHS Form No. 110/i)).toBeVisible();
 
   await page.goto(baseURL + '/services/guide/senior-national-id');
-  await expect(page.getByText(/2–3 days for home validation/i)).toBeVisible();
+  await expect(page.getByText(/one day each for printing/i)).toBeVisible();
   await expect(page.getByText(/White Card application form/i).first()).toBeVisible();
 
   await page.goto(baseURL + '/services/guide/peso-job-referral');
@@ -1152,7 +1152,7 @@ test('Saan Ako Lalapit common need reaches the structured PWD guide', async ({ p
   await expect(page).toHaveURL(/\/services\/guide\/pwd-id$/);
   await expect(page.getByText('Partially verified')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Requirements' })).toBeVisible();
-  await expect(page.getByText('Six 1x1 ID pictures', { exact: true })).toBeVisible();
+  await expect(page.getByText('Three 1×1 photos and one 2×2 photo, as listed in the city guide.', { exact: true })).toBeVisible();
 });
 
 test('ecosystem handoffs are mobile-safe with usable touch targets', async ({ page }) => {
@@ -3244,4 +3244,33 @@ for (const language of ['en', 'fil']) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     });
   }
+}
+
+for (const language of ['en', 'fil']) {
+  test(`Yellow Card intake and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/yellow-card');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Magsimula sa satellite office ng Makati Action Center (MAC) sa inyong barangay'
+      : 'Start at your barangay Makati Action Center (MAC) satellite office');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Walang nakasaad na kabuuang tagal'
+      : 'It gives no total wait');
+    await expect(guide).toContainText('8870-1658');
+    await expect(guide).toContainText('8870-1659');
+    await expect(guide.locator('a[href$="/1715048169416.pdf"]').first()).toHaveAttribute('href', /^https:\/\/www\.makati\.gov\.ph\//);
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  test(`PWD ID preparation and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/pwd-id');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? 'Tatlong litrato na 1×1 at isang 2×2' : 'Three 1×1 photos and one 2×2 photo');
+    await expect(guide).toContainText('8870-1638');
+    await expect(guide).toContainText('NCDA Administrative Order 001 (2026)');
+    await expect(guide.locator('a[href$="/1715048740242.pdf"]').first()).toBeVisible();
+  });
 }
