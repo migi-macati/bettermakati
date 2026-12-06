@@ -19,6 +19,18 @@ export interface GovernmentServiceOffice {
 
 export const governmentServiceOffices: GovernmentServiceOffice[] = [
   {
+    id: 'makati-bplo',
+    name: 'Business Permits and Licensing Office',
+    agency: 'Business Permits and Licensing Office',
+    scope: 'In Makati',
+    address: 'Ground floor, Makati City Hall Building II, 110 F. Zobel Street',
+    barangay: 'Poblacion',
+    phone: '(02) 8870-1362 / (02) 8870-1359',
+    email: 'onlineservices@makati.gov.ph',
+    sourceUrl: 'https://makati-eboss.ph/contact-us',
+    mapsQuery: 'Makati Business Permit Office, 110 F. Zobel Street, Poblacion',
+  },
+  {
     id: 'makati-social-welfare',
     name: 'Makati Social Welfare Department',
     agency: 'Makati Social Welfare Department',

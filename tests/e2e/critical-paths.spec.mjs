@@ -3272,3 +3272,20 @@ for (const language of ['en', 'fil']) {
     await expect(guide.locator('a[href$="/1715048740242.pdf"]').first()).toBeVisible();
   });
 }
+
+for (const language of ['en', 'fil']) {
+  for (const service of ['new-business-permit', 'renew-business-permit']) {
+    test(`Business permit counter and office handoff: ${service}, ${language}`, async ({ page }) => {
+      await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+      await page.goto(baseURL + '/services/guide/' + service);
+      const guide = page.getByRole('main');
+      await expect(guide).toContainText('10–17');
+      await expect(guide).toContainText('6–9');
+      await expect(guide).toContainText('110 F. Zobel');
+      await expect(guide).toContainText('8870-1362');
+      await expect(guide).toContainText(service === 'new-business-permit'
+        ? 'Inspection Division'
+        : language === 'fil' ? 'Enero' : 'January');
+    });
+  }
+}
