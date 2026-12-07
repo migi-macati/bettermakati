@@ -248,6 +248,19 @@ export default function Budget2027() {
             )}
           </a>
         </p>
+        <aside className="space-y-2 text-sm" aria-label={t('Senate committee source check', 'Pagsusuri sa ulat ng komite ng Senado')}>
+          <p>{t(
+            'Source check, 7 December 2026. The Senate finance committee retained ₱85 million for the Amorsolo Creek wall between Dela Rosa Street and Gil Puyat Avenue, and ₱63 million for the Carmona pumping station. The annex gives two endpoints for the creek works and one point for the station.',
+            'Pagsusuri noong 7 Disyembre 2026. Pinanatili ng komite sa pananalapi ng Senado ang ₱85 milyon para sa pader sa Amorsolo Creek mula Dela Rosa Street hanggang Gil Puyat Avenue, at ₱63 milyon para sa pumping station sa Carmona. Nasa annex ang dalawang dulo ng bahagi ng creek at isang lokasyon para sa pumping station.'
+          )}</p>
+          <p>{t(
+            'These are committee proposals. The table and CSV below still compare the executive and House versions. A subsequent Senate vote and the final appropriation remain to be verified.',
+            'Mga panukala ng komite ang mga halagang ito. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Kailangan pang beripikahin ang susunod na botohan ng Senado at ang pinal na laang pondo.'
+          )}</p>
+          <a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
+            {t('Committee annex A-4, pages 15–16', 'Annex A-4 ng komite, pahina 15–16')}
+          </a>
+        </aside>
         <nav
           aria-label={t('On this page', 'Sa pahinang ito')}
           className="flex flex-wrap gap-4"

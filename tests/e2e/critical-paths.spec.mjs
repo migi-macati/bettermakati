@@ -3013,6 +3013,10 @@ for (const language of ['en', 'fil']) {
       await expect(page.locator('main')).toContainText(language === 'en' ? 'The Senate began plenary debate on HB 10858 on 23 November 2026' : 'Sinimulan ng Senado ang debate sa plenaryo sa HB 10858 noong 23 Nobyembre 2026');
       await expect(page.locator('main')).toContainText(language === 'en' ? 'They do not include Senate amendments' : 'Wala pa rito ang mga amyenda ng Senado');
       await expect(page.locator('main a[href*="pna.gov.ph/article/senate-opens-plenary-debates"]')).toBeVisible();
+      const committee = page.getByRole('complementary', { name: language === 'en' ? 'Senate committee source check' : 'Pagsusuri sa ulat ng komite ng Senado' });
+      await expect(committee).toContainText(language === 'en' ? '₱85 million' : '₱85 milyon');
+      await expect(committee).toContainText(language === 'en' ? '₱63 million' : '₱63 milyon');
+      await expect(committee.getByRole('link')).toHaveAttribute('href', /senate-cr-annex-a4\.pdf#page=15$/);
       const scan = await new AxeBuilder({ page }).include('#main-content').withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(scan.violations.filter(v => ['serious', 'critical'].includes(v.impact))).toEqual([]);
       await expect(page.locator('main')).toContainText(language === 'en' ? 'Not recorded in this version' : 'Walang nakatalang halaga sa bersyong ito');

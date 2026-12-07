@@ -242,10 +242,10 @@
     }
   ],
   "national_table": {
+    "2026": 6793.16,
+    "2027": 7200.19,
     "url": "https://www.dbm.gov.ph/wp-content/uploads/NEP2027/Introduction.pdf#page=1",
     "verified_precision": "PHP billion, two decimal places",
-    "2027": 7200.19,
-    "2026": 6793.16,
     "change_percent": 5.99
   },
   "house_second_source_review": {
@@ -262,5 +262,46 @@
     ],
     "stage_status": "unconfirmed",
     "finding": "The file is labeled second reading by the source. Its cover and all six cited pages carry a third-reading production footer. The second- and third-reading files have different hashes. The stage of this copy requires independent confirmation."
+  },
+  "senate_committee_check": {
+    "checked": "2026-12-07",
+    "stage": "Senate Finance Committee report on HB 10858",
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf",
+    "sha256": "8b849fd8661d142ae9b35d35238e8d3d76d688f279ee4fbca9f1a90e90750194",
+    "scope": "Annex A-4, printed and PDF pages 15–16. Two project matches. Unreviewed annex rows remain outside this check.",
+    "rows": [
+      {
+        "project": "Amorsolo Creek revetment, Dela Rosa St. to Gil Puyat Ave.",
+        "printed_page": 15,
+        "pdf_page": 15,
+        "house_php": 85000000,
+        "committee_php": 85000000,
+        "source_endpoints_lat_lon": [
+          [
+            14.558671,
+            121.013936
+          ],
+          [
+            14.560966,
+            121.014653
+          ]
+        ],
+        "location_status": "Endpoints as printed. Alignment and construction footprint unverified."
+      },
+      {
+        "project": "Carmona Pumping Station rehabilitation",
+        "printed_page": 16,
+        "pdf_page": 16,
+        "house_php": 63000000,
+        "committee_php": 63000000,
+        "source_point_lat_lon": [
+          14.5781134,
+          121.0189168
+        ],
+        "location_status": "Indicative barangay polygon intersects Carmona, City of Makati (OBJECTID 59289). Facility survey and footprint unverified.",
+        "boundary_layer": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/Philippine_Administrative_Boundaries/FeatureServer/3"
+      }
+    ],
+    "coverage_note": "Committee-stage amounts only. No additional candidate, enacted allocation, obligation or expenditure. Preserve the existing CSV comparison."
   }
 }
