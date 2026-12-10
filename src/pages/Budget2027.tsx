@@ -218,8 +218,8 @@ export default function Budget2027() {
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate began plenary debate on HB 10858 on 23 November 2026. The House approved it on third reading on 12 October. The project amounts below compare the executive proposal with the House readings. They do not include Senate amendments.',
-            'Sinimulan ng Senado ang debate sa plenaryo sa HB 10858 noong 23 Nobyembre 2026. Inaprubahan ito ng Kamara sa ikatlong pagbasa noong 12 Oktubre. Ang mga halaga sa ibaba ay mula sa panukala ng ehekutibo at sa mga pagbasa ng Kamara. Wala pa rito ang mga amyenda ng Senado.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The two chambers must reconcile their versions.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Kailangan pang pagkasunduan ng dalawang kapulungan ang iisang bersyon.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -234,9 +234,9 @@ export default function Budget2027() {
           </a>
           <a
             className={linkStyle}
-            href="https://www.pna.gov.ph/article/senate-opens-plenary-debates-on-p72-t-2027-budget"
+            href="https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority"
           >
-            {t('Opening of Senate debate · 23 November', 'Simula ng debate sa Senado · 23 Nobyembre')}
+            {t('Senate vote · 10 December', 'Botohan sa Senado · 10 Disyembre')}
           </a>
           <a
             className={linkStyle}
@@ -254,8 +254,8 @@ export default function Budget2027() {
             'Pagsusuri noong 7 Disyembre 2026. Pinanatili ng komite sa pananalapi ng Senado ang ₱85 milyon para sa pader sa Amorsolo Creek mula Dela Rosa Street hanggang Gil Puyat Avenue, at ₱63 milyon para sa pumping station sa Carmona. Nasa annex ang dalawang dulo ng bahagi ng creek at isang lokasyon para sa pumping station.'
           )}</p>
           <p>{t(
-            'These are committee proposals. The table and CSV below still compare the executive and House versions. A subsequent Senate vote and the final appropriation remain to be verified.',
-            'Mga panukala ng komite ang mga halagang ito. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Kailangan pang beripikahin ang susunod na botohan ng Senado at ang pinal na laang pondo.'
+            'These are committee proposals. The table and CSV below still compare the executive and House versions. The amounts for these two projects in the Senate-approved text still need verification.',
+            'Mga panukala ng komite ang mga halagang ito. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Kailangan pang beripikahin ang halaga ng dalawang proyektong ito sa bersyong inaprubahan ng Senado.'
           )}</p>
           <a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
             {t('Committee annex A-4, pages 15–16', 'Annex A-4 ng komite, pahina 15–16')}

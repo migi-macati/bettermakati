@@ -303,5 +303,17 @@
       }
     ],
     "coverage_note": "Committee-stage amounts only. No additional candidate, enacted allocation, obligation or expenditure. Preserve the existing CSV comparison."
+  },
+  "senate_third_reading": {
+    "checked": "2026-12-10",
+    "bill": "HB 10858",
+    "approved": "2026-12-10",
+    "votes": {
+      "yes": 16,
+      "no": 1,
+      "abstained": 1
+    },
+    "source": "https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority",
+    "project_tables": "Senate-approved project amounts still unverified. The two December 7 matches remain committee-stage evidence."
   }
 }
