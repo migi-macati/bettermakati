@@ -31,6 +31,23 @@ export interface ServiceGuideDetail {
 
 // Source, review date and transaction classification come from the same service record.
 export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>> = {
+  'local-civil-registry-copy': {
+    sourceLabel: 'Gabay ng Makati City Civil Registration Office sa pagkuha ng certified true copy',
+    whoMayAvail: 'Para sa may-ari ng dokumento, magulang, asawa, anak o awtorisadong kinatawan. Dapat nakarehistro sa Makati ang dokumentong kukunin.',
+    requirements: [
+      { item: 'Government-issued ID ng humihiling ng kopya.' },
+      { item: 'Kung kinatawan ka, dalhin ang sarili mong ID, authorization letter o special power of attorney, at valid ID na may pirma ng taong kinakatawan mo.' },
+    ],
+    steps: [
+      'Punan ang Verification Request Form. Para sa birth certificate, nakalista sa charter ang Window 4 ng City Civil Registration Office, ikatlong palapag ng City Hall Main Building.',
+      'Ipasuri ang form at mga ID. Kunin ang order of payment at bayaran ang halagang nakasaad dito.',
+      'Ibalik ang opisyal na resibo at form sa counter. Itago ang claim stub.',
+      'Dalhin ang claim stub at valid ID sa pagkuha ng kopya.',
+    ],
+    fees: [{ label: 'Bayad sa kopya', amount: 'Depende sa format at uri ng pagproseso. Sundin ang order of payment.' }],
+    processingTime: 'Isang oras para sa rush at tatlong araw para sa scheduled ang nasa gabay. Kumpirmahin sa CCRO ang petsa ng pagkuha.',
+    notes: ['Window A ang nakalista sa charter para sa bayad sa birth certificate. Bago pumunta, maaaring tumawag sa (02) 8870-1363 para kumpirmahin ang counter, bayad at oras ng pagkuha.'],
+  },
   'new-business-permit': {
     sourceLabel: 'Makati Citizen’s Charter (2023), pahina 773–778',
     whoMayAvail: 'Para sa magbubukas ng negosyo sa Makati.',
@@ -829,19 +846,20 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
     verification: 'verified',
     sourceLabel: 'Makati City Civil Registration Office — Certified True Copy service',
     sourceUrl: 'https://www.makati.gov.ph/assets/uploads/staticmenu/docs/1581042114419.pdf',
-    lastVerified: '2026-09-25',
+    lastVerified: '2026-12-11',
     whoMayAvail: 'The document owner, parent, spouse or offspring, or an authorized representative subject to privacy rules.',
     requirements: [
       { item: 'Government-issued ID of the requesting party', whereToSecure: 'Requester' },
-      { item: 'Authorization letter from the document owner when the representative is not the owner, parent, spouse or offspring', whereToSecure: 'Document owner' },
+      { item: 'For a representative: their own government-issued ID, authorization letter or special power of attorney, and the represented person’s valid ID with signature', whereToSecure: 'Document owner' },
     ],
     steps: [
       'Fill out the Verification Request Form for the birth, marriage, death or fetal-death record.',
-      'Have the request checked and obtain the order of payment.',
+      'For a birth registered in Makati, the city charter lists Window 4 at the City Civil Registration Office, third floor of City Hall Main Building. Bring the completed form and ID to the counter for an order of payment.',
       'Pay the applicable certified-copy, photocopy/legal-research and security-paper charges.',
       'Submit the official receipts and follow the release instruction for rush or scheduled processing.',
-      'Claim the certified true copy.',
+      'Keep the claim stub and bring it with valid ID when collecting the copy.',
     ],
+    notes: ['The city charter lists Window A for birth-copy payments. Confirm the current counter, charges and release schedule with CCRO before traveling: (02) 8870-1363.'],
     fees: [{ label: 'Certified copy / security-paper charges', amount: 'Varies by requested format and processing mode', note: 'Use the current CCRO and PSA/LGU cashier assessment.' }],
     processingTime: 'The cited guide states rush processing of 1 hour and scheduled/SECPA processing of 3 days.',
   },
