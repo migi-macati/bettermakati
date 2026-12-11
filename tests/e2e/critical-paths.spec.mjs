@@ -3289,3 +3289,17 @@ for (const language of ['en', 'fil']) {
     });
   }
 }
+
+for (const language of ['en', 'fil']) {
+  test(`Local birth certificate copy handoff: ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/local-civil-registry-copy');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText('Window 4');
+    await expect(guide).toContainText('Window A');
+    await expect(guide).toContainText('8870-1363');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Dalhin ang claim stub at valid ID'
+      : 'Keep the claim stub and bring it with valid ID');
+  });
+}
