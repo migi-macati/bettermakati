@@ -3011,7 +3011,7 @@ for (const language of ['en', 'fil']) {
       expect(allCsv).toContain('"shared"');
       expect(allCsv).toContain('Makati-Mandaluyong');
       await expect(page.locator('main')).toContainText(language === 'en' ? 'The Senate approved HB 10858 on third reading on 10 December 2026' : 'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026');
-      await expect(page.locator('main')).toContainText(language === 'en' ? 'They do not include Senate amendments' : 'Wala pa rito ang mga amyenda ng Senado');
+      await expect(page.locator('main')).toContainText(language === 'en' ? 'The table and CSV below still compare the executive and House versions.' : 'Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba.');
       await expect(page.locator('main a[href*="pna.gov.ph/article/senate-passes-2027-budget"]')).toBeVisible();
       const committee = page.getByRole('complementary', { name: language === 'en' ? 'Senate committee source check' : 'Pagsusuri sa ulat ng komite ng Senado' });
       await expect(committee).toContainText(language === 'en' ? '₱85 million' : '₱85 milyon');
