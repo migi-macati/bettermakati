@@ -3016,7 +3016,9 @@ for (const language of ['en', 'fil']) {
       const committee = page.getByRole('complementary', { name: language === 'en' ? 'Senate committee source check' : 'Pagsusuri sa ulat ng komite ng Senado' });
       await expect(committee).toContainText(language === 'en' ? '₱85 million' : '₱85 milyon');
       await expect(committee).toContainText(language === 'en' ? '₱63 million' : '₱63 milyon');
-      await expect(committee.getByRole('link')).toHaveAttribute('href', /senate-cr-annex-a4\.pdf#page=15$/);
+      await expect(committee.getByRole('link', { name: /A-4/ })).toHaveAttribute('href', /senate-cr-annex-a4\.pdf#page=15$/);
+      await expect(committee.getByRole('link', { name: /A-5/ })).toHaveAttribute('href', /senate-r3-annex-a5\.pdf#page=33$/);
+      await expect(committee).toContainText(language === 'en' ? 'keeps both amounts' : 'Pareho ang halaga ng bawat proyekto');
       const scan = await new AxeBuilder({ page }).include('#main-content').withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(scan.violations.filter(v => ['serious', 'critical'].includes(v.impact))).toEqual([]);
       await expect(page.locator('main')).toContainText(language === 'en' ? 'Not recorded in this version' : 'Walang nakatalang halaga sa bersyong ito');

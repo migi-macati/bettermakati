@@ -254,12 +254,13 @@ export default function Budget2027() {
             'Pagsusuri noong 7 Disyembre 2026. Pinanatili ng komite sa pananalapi ng Senado ang ₱85 milyon para sa pader sa Amorsolo Creek mula Dela Rosa Street hanggang Gil Puyat Avenue, at ₱63 milyon para sa pumping station sa Carmona. Nasa annex ang dalawang dulo ng bahagi ng creek at isang lokasyon para sa pumping station.'
           )}</p>
           <p>{t(
-            'These are committee proposals. The table and CSV below still compare the executive and House versions. The amounts for these two projects in the Senate-approved text still need verification.',
-            'Mga panukala ng komite ang mga halagang ito. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Kailangan pang beripikahin ang halaga ng dalawang proyektong ito sa bersyong inaprubahan ng Senado.'
+            'The Senate version approved on 10 December keeps both amounts. The table and CSV below still compare the executive and House versions. These figures are proposed appropriations. Expenditure has not been verified.',
+            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa ulat ng komite. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
           )}</p>
           <a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
             {t('Committee annex A-4, pages 15–16', 'Annex A-4 ng komite, pahina 15–16')}
           </a>
+          <p><a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=33">{t('Senate third-reading annex A-5, PDF page 33', 'Annex A-5 sa ikatlong pagbasa ng Senado, pahina 33 ng PDF')}</a></p>
         </aside>
         <nav
           aria-label={t('On this page', 'Sa pahinang ito')}

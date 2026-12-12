@@ -314,6 +314,29 @@
       "abstained": 1
     },
     "source": "https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority",
-    "project_tables": "Senate-approved project amounts still unverified. The two December 7 matches remain committee-stage evidence."
+    "project_tables": "Two DPWH projects checked against the annex on 12 December. Other Senate rows remain unreviewed.",
+    "dpwh_check": {
+      "checked": "2026-12-12",
+      "manifest": "https://budget-assets.bettergov.ph/senate/2027/versions.json",
+      "version": "r3",
+      "annex": "A-5",
+      "url": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf",
+      "sha256": "746d86a1eb9be52e9bbb093a6709a7b92539a69430df5189fba56cf376af85a3",
+      "pdf_page": 33,
+      "page_note": "The left-hand Page Number column refers to the underlying GAB. Amorsolo follows the 291 marker and Carmona follows 292. No separate annex folio identified.",
+      "rows": [
+        {
+          "project": "Amorsolo Creek revetment, Dela Rosa St. to Gil Puyat Ave.",
+          "house_php": 85000000,
+          "senate_third_reading_php": 85000000
+        },
+        {
+          "project": "Carmona Pumping Station rehabilitation",
+          "house_php": 63000000,
+          "senate_third_reading_php": 63000000
+        }
+      ],
+      "scope": "Two matched rows. Bicameral, enacted, obligation and expenditure amounts unverified. No change to comparison exports or map."
+    }
   }
 }
