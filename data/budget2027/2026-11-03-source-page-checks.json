@@ -314,7 +314,7 @@
       "abstained": 1
     },
     "source": "https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority",
-    "project_tables": "Two DPWH projects checked against the annex on 12 December. Other Senate rows remain unreviewed.",
+    "project_tables": "Three Senate amounts matched. Separate South Super Highway project remains unmatched in annex A-5.",
     "dpwh_check": {
       "checked": "2026-12-12",
       "manifest": "https://budget-assets.bettergov.ph/senate/2027/versions.json",
@@ -336,7 +336,41 @@
           "senate_third_reading_php": 63000000
         }
       ],
-      "scope": "Two matched rows. Bicameral, enacted, obligation and expenditure amounts unverified. No change to comparison exports or map."
+      "scope": "Two matched rows. Bicameral, enacted, obligation and expenditure amounts unverified. No change to comparison exports or map.",
+      "faraday_review": {
+        "checked": "2026-12-14",
+        "house_source": "https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf",
+        "rows": [
+          {
+            "id": "house-reading:3566",
+            "project": "Faraday Drainage Main",
+            "house_printed_page": 291,
+            "house_pdf_page": 299,
+            "house_php": 99000000,
+            "senate_pdf_page": 33,
+            "senate_php": 99000000,
+            "house_chainage": [
+              "000–424.465",
+              "000–392.033"
+            ],
+            "senate_chainage": [
+              "000–424.465",
+              "160.148–392.033"
+            ]
+          },
+          {
+            "id": "house-reading:3654",
+            "project": "South Super Highway drainage from Faraday Street toward Gil Puyat Avenue",
+            "house_printed_page": 314,
+            "house_pdf_page": 322,
+            "house_php": 28500000,
+            "chainage": "K0006 + 835 to K0007 + 081",
+            "senate_php": null,
+            "status": "unmatched in annex A-5 text; Senate amount unresolved"
+          }
+        ],
+        "scope": "Faraday and both highway chainages checked throughout the annex. No project alignment, bicameral amount or expenditure established."
+      }
     }
   }
 }

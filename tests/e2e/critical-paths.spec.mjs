@@ -3008,6 +3008,12 @@ for (const language of ['en', 'fil']) {
       expect(allCsv).not.toContain('1535750000');
       expect(allCsv).not.toContain('1,535.75');
       expect(allCsv).toContain('location_scope');
+      const faradayRows = allCsv.split('\r\n').filter(line => /faraday/i.test(line));
+      expect(faradayRows).toHaveLength(2);
+      expect(faradayRows.find(line => /drainage main/i.test(line))).toContain('99000000');
+      expect(faradayRows.find(line => /south super highway/i.test(line))).toContain('28500000');
+      await expect(page.locator('main')).toContainText('160.148');
+      await expect(page.locator('main')).toContainText(language === 'en' ? 'Its Senate amount remains unknown' : 'Hindi pa tiyak ang halaga sa bersyon ng Senado');
       expect(allCsv).toContain('"shared"');
       expect(allCsv).toContain('Makati-Mandaluyong');
       await expect(page.locator('main')).toContainText(language === 'en' ? 'The Senate approved HB 10858 on third reading on 10 December 2026' : 'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026');

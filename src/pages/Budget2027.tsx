@@ -257,10 +257,19 @@ export default function Budget2027() {
             'The Senate version approved on 10 December keeps both amounts. The table and CSV below still compare the executive and House versions. These figures are proposed appropriations. Expenditure has not been verified.',
             'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa ulat ng komite. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
           )}</p>
-          <a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
+          <p>{t(
+            'The Senate retained ₱99 million for the Faraday Drainage Main. Its revised description starts the second segment at 160.148 instead of 000 and keeps the endpoint at 392.033. The first segment still runs from 000 to 424.465.',
+            'Pinanatili ng Senado ang ₱99 milyon para sa Faraday Drainage Main. Sa bagong paglalarawan, sa 160.148 na nagsisimula ang ikalawang bahagi, mula sa dating 000. Sa 392.033 pa rin ito nagtatapos. Ang unang bahagi ay mula 000 hanggang 424.465.'
+          )}</p>
+          <p>{t(
+            'The House listed a separate ₱28.5 million drainage project along South Super Highway from Faraday Street toward Gil Puyat Avenue. We could not match that project in Senate annex A-5. Its Senate amount remains unknown.',
+            'May hiwalay na ₱28.5 milyon sa bersyon ng Kamara para sa drainage sa South Super Highway mula Faraday Street patungong Gil Puyat Avenue. Hindi namin natukoy ang katumbas na proyekto sa Annex A-5 ng Senado. Hindi pa tiyak ang halaga sa bersyon ng Senado.'
+          )}</p>
+          <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf#page=322">{t('House highway drainage entry, printed page 314', 'Drainage sa highway sa bersyon ng Kamara, pahina 314')}</a></p>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
             {t('Committee annex A-4, pages 15–16', 'Annex A-4 ng komite, pahina 15–16')}
           </a>
-          <p><a className={linkStyle} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=33">{t('Senate third-reading annex A-5, PDF page 33', 'Annex A-5 sa ikatlong pagbasa ng Senado, pahina 33 ng PDF')}</a></p>
+          <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=33">{t('Senate third-reading annex A-5, PDF page 33', 'Annex A-5 sa ikatlong pagbasa ng Senado, pahina 33 ng PDF')}</a></p>
         </aside>
         <nav
           aria-label={t('On this page', 'Sa pahinang ito')}
