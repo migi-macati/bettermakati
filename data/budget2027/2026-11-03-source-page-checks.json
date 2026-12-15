@@ -369,8 +369,25 @@
             "status": "unmatched in annex A-5 text; Senate amount unresolved"
           }
         ],
-        "scope": "Faraday and both highway chainages checked throughout the annex. No project alignment, bicameral amount or expenditure established."
+        "scope": "Faraday and both highway chainages checked throughout the annex. No project alignment, bicameral amount or expenditure established.",
+        "annex_a_followup": {
+          "checked": "2026-12-15",
+          "url": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a.pdf#page=176",
+          "sha256": "2c69760575dbcd8aec4061d95f8e8abee875dd5090e44f17a356838c482dc32e",
+          "printed_pages": "166–171",
+          "pdf_pages": "176–181",
+          "scope": "DPWH line-by-line amendments, amounts in thousands. No highway row identified from Faraday, South Super Highway, Gil Puyat or K0006 references. Full PDF extraction emitted a stream warning; bounded pages extracted separately. No inference of deletion or zero."
+        }
       }
     }
+  },
+  "bicameral_review": {
+    "checked": "2026-12-15",
+    "bill": "HB 10858",
+    "stage": "Conference deliberations concluded; chamber ratification and enactment unverified at cutoff.",
+    "stage_source": "https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751",
+    "dpwh_national_php_rounded": 649060000000,
+    "dpwh_source": "https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects",
+    "makati_project_amounts": "Unverified pending conference project tables."
   }
 }

@@ -3013,6 +3013,8 @@ for (const language of ['en', 'fil']) {
       expect(faradayRows.find(line => /drainage main/i.test(line))).toContain('99000000');
       expect(faradayRows.find(line => /south super highway/i.test(line))).toContain('28500000');
       await expect(page.locator('main')).toContainText('160.148');
+      await expect(page.locator('main')).toContainText(language === 'en' ? '₱649.06 billion figure covers DPWH nationwide' : 'Para sa buong bansa ang ₱649.06 bilyon');
+      await expect(page.locator('main a[href*="p64906-b-dpwh-budget"]')).toBeVisible();
       await expect(page.locator('main')).toContainText(language === 'en' ? 'Its Senate amount remains unknown' : 'Hindi pa tiyak ang halaga sa bersyon ng Senado');
       expect(allCsv).toContain('"shared"');
       expect(allCsv).toContain('Makati-Mandaluyong');

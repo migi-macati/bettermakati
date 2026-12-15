@@ -218,8 +218,8 @@ export default function Budget2027() {
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The two chambers must reconcile their versions.',
-            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Kailangan pang pagkasunduan ng dalawang kapulungan ang iisang bersyon.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. Its ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -237,6 +237,12 @@ export default function Budget2027() {
             href="https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority"
           >
             {t('Senate vote · 10 December', 'Botohan sa Senado · 10 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751">
+            {t('Conference agreement · 15 December', 'Napagkasunduan ng komite · 15 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects">
+            {t('Nationwide DPWH amount', 'Pondo ng DPWH sa buong bansa')}
           </a>
           <a
             className={linkStyle}
