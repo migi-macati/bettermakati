@@ -3015,7 +3015,7 @@ for (const language of ['en', 'fil']) {
       await expect(page.locator('main')).toContainText('160.148');
       await expect(page.locator('main')).toContainText(language === 'en' ? '₱649.06 billion figure covers DPWH nationwide' : 'Para sa buong bansa ang ₱649.06 bilyon');
       await expect(page.locator('main a[href*="p64906-b-dpwh-budget"]')).toBeVisible();
-      await expect(page.locator('main')).toContainText(language === 'en' ? 'Its Senate amount remains unknown' : 'Hindi pa tiyak ang halaga sa bersyon ng Senado');
+      await expect(page.locator('main')).toContainText(language === 'en' ? 'no conference amount for either Faraday project' : 'walang nakatalang halaga mula sa komite');
       expect(allCsv).toContain('"shared"');
       expect(allCsv).toContain('Makati-Mandaluyong');
       await expect(page.locator('main')).toContainText(language === 'en' ? 'The Senate approved HB 10858 on third reading on 10 December 2026' : 'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026');

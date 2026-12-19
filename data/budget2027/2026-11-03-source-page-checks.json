@@ -388,6 +388,32 @@
     "stage_source": "https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751",
     "dpwh_national_php_rounded": 649060000000,
     "dpwh_source": "https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects",
-    "makati_project_amounts": "Unverified pending conference project tables."
+    "makati_project_amounts": "Unverified pending conference project tables.",
+    "faraday_tracker_check": {
+      "checked": "2026-12-19",
+      "source": "https://budget-assets.bettergov.ph/bicam/2027/d/department-of-public-works-and-highways.json",
+      "sha256": "8c5757028637ba6939499662fb91e10a3af67d737f7772ccafb0c0404ee294cd",
+      "decision_source": "https://budget.bettergov.ph/api/bicam/2027/state",
+      "decision_snapshot_seq": 38082,
+      "decision_snapshot_sha256": "01f55d96b2ecab00e63bafcc469aa02c9758dbd0ae99242fb8c0ff1b4aab9630",
+      "dpwh_posting": "delayed",
+      "rows": [
+        {
+          "id": "dpwh:house-reading:3566",
+          "tracker_senate_php": 99000000,
+          "senate_pdf_page": 33,
+          "conference_php": null
+        },
+        {
+          "id": "dpwh:house-reading:3654",
+          "tracker_senate_php": 28500000,
+          "senate_pdf_page": null,
+          "house_pdf_page": 322,
+          "nep_pdf_page": 366,
+          "conference_php": null
+        }
+      ],
+      "finding": "Neither row has a recorded decision in the decision snapshot. The tracker labels 3654 unchanged but supplies no Senate page. Direct Senate verification remains open."
+    }
   }
 }
