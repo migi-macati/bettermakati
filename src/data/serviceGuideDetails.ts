@@ -51,7 +51,7 @@ export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>>
       { label: 'Seminar sa counseling at family planning', amount: '₱100' },
       { label: 'Marriage license', amount: '₱200' },
     ],
-    processingTime: 'Ayon sa charter noong 2023, 11 araw ang proseso, kasama ang 10 araw na posting. Kumpirmahin sa counter ang iskedyul at petsa ng pagkuha.',
+    processingTime: 'Ayon sa charter noong 2023, 11 araw ang proseso, kasama ang 10 araw na posting. Tumawag sa City Civil Registration Office sa (02) 8895-5125 para kumpirmahin ang iskedyul ng seminar, bayad at petsa ng pagkuha.',
   },
   'local-civil-registry-copy': {
     sourceLabel: 'Gabay ng Makati City Civil Registration Office sa pagkuha ng certified true copy',
@@ -1712,7 +1712,7 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
       { label: 'Counseling and family planning seminar', amount: '₱100' },
       { label: 'Marriage license', amount: '₱200' },
     ],
-    processingTime: 'The 2023 charter lists 11 days, including 10 days of posting. Confirm the appointment and collection date with the counter.',
+    processingTime: 'The 2023 charter lists 11 days, including 10 days of posting. Call the City Civil Registration Office at (02) 8895-5125 to confirm the seminar appointment, fees and collection date.',
   },
   'yellow-card': {
     verification: 'verified',
