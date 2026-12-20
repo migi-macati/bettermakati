@@ -3303,3 +3303,15 @@ for (const language of ['en', 'fil']) {
       : 'Keep the claim stub and bring it with valid ID');
   });
 }
+
+for (const language of ['en', 'fil']) {
+  test(`Marriage license checklist and cashier: ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/marriage-license');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? 'Window 6 o 7' : 'Window 6 or 7');
+    await expect(guide).toContainText('Miscellaneous Taxes Division');
+    await expect(guide).toContainText('₱200');
+    await expect(guide).toContainText(language === 'fil' ? '10 araw' : '10 days');
+  });
+}
