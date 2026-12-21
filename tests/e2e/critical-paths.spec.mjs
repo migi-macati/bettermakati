@@ -3315,3 +3315,15 @@ for (const language of ['en', 'fil']) {
     await expect(guide).toContainText(language === 'fil' ? '10 araw' : '10 days');
   });
 }
+
+for (const language of ['en', 'fil']) {
+  test('Individual cedula preparation and counter in ' + language, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/community-tax-certificate');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? '18 taong gulang' : 'aged 18');
+    await expect(guide).toContainText('Income Tax Return');
+    await expect(guide).toContainText('(02) 8870-1375');
+    await expect(guide.locator('a[href$="#page=804"]').first()).toBeVisible();
+  });
+}

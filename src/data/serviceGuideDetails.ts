@@ -31,6 +31,25 @@ export interface ServiceGuideDetail {
 
 // Source, review date and transaction classification come from the same service record.
 export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>> = {
+  'community-tax-certificate': {
+    sourceLabel: 'Makati Citizen’s Charter (2023), pahina 804–805 at 812',
+    whoMayAvail: 'Para sa mga taga-Makati na 18 taong gulang pataas. Kumuha ng cedula sa lugar na tinitirhan mo.',
+    requirements: [
+      { item: 'Kunin ang application form sa teller o receiving clerk.' },
+      { item: 'Kung estudyante o walang trabaho, magdala ng ID.' },
+      { item: 'Kung nagtatrabaho o may negosyo, magdala ng Income Tax Return (ITR).' },
+    ],
+    steps: [
+      'Pumunta sa Miscellaneous Tax Division sa ikatlong palapag ng Makati City Hall Building 1. Sagutan ang form at ibalik sa teller.',
+      'Bayaran sa teller ang halagang kinuwenta para sa iyo.',
+      'Kunin ang iyong cedula.',
+    ],
+    fees: [
+      { label: 'Pangunahing community tax', amount: '₱5.00' },
+      { label: 'Karagdagang community tax', amount: '₱1.00 kada ₱1,000 ng kita na saklaw ng ordinansa', note: 'May limitasyon ang karagdagang buwis ayon sa ordinansa.' },
+    ],
+    processingTime: 'Ayon sa charter noong 2023, 1–2 minuto ang pag-check ng form. Tumawag sa (02) 8870-1375 para kumpirmahin ang bayad at oras ng pagtanggap.',
+  },
   'marriage-license': {
     sourceLabel: 'Makati Citizen’s Charter (2023), pahina 89–93',
     classification: 'Highly technical',
@@ -1667,19 +1686,19 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
 
   'community-tax-certificate': {
     verification: 'verified',
-    sourceLabel: 'Makati Citizen’s Charter — Payment of Community Tax (Individual)',
-    sourceUrl: 'https://www.makati.gov.ph/assets/uploads/downloads/2/481/pdf/Makati%20Citizen%27s%20Charter%20-%20FOR%20PRINT.pdf',
-    lastVerified: checked,
+    sourceLabel: 'Makati Citizen’s Charter (2023), pp. 804–805 and 812',
+    sourceUrl: 'https://makati-eboss.ph/files/references/Makati%20Citizens%20Charter%202023.pdf#page=804',
+    lastVerified: '2026-12-21',
     classification: 'Simple',
     transactionType: 'G2C',
-    whoMayAvail: 'Individuals subject to community tax; the charter lists property owners, administrators, authorized representatives and lessees.',
+    whoMayAvail: 'Makati residents aged 18 and over. Apply in your place of residence.',
     requirements: [
       { item: 'Application Form', whereToSecure: 'Teller / receiving clerk' },
       { item: 'Identification card for student and/or non-working applicant', whereToSecure: 'Applicant' },
       { item: 'Income Tax Return for working applicant and/or applicant with business', whereToSecure: 'Applicant / BIR records' },
     ],
     steps: [
-      'Fill out the community-tax application form and submit it to the teller.',
+      'Ask for the form at the Miscellaneous Tax Division on the third floor of Makati City Hall Building 1. Complete it and return it to the teller.',
       'Pay the corresponding community tax.',
       'Receive the Community Tax Certificate.',
     ],
@@ -1687,7 +1706,7 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
       { label: 'Basic community tax', amount: '₱5.00', note: 'For persons 18 years old and above under the cited city ordinance.' },
       { label: 'Additional community tax', amount: '₱1.00 per ₱1,000 of applicable income', note: 'Subject to the city ordinance formula and maximum additional community tax.' },
     ],
-    processingTime: '1–2 minutes in the cited Citizen’s Charter after form submission, subject to queue and complete information.',
+    processingTime: 'The 2023 charter allows 1–2 minutes for the teller to check the form. Call (02) 8870-1375 to confirm the amount and counter hours before visiting.',
   },
   'marriage-license': {
     verification: 'verified',
