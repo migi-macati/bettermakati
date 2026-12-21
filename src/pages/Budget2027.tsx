@@ -218,8 +218,8 @@ export default function Budget2027() {
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. Its ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
-            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. As of 21 December, the Senate calendar lists signing for 22 December at 5 PM and ratification for 23 December. The ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Sa iskedyul ng Senado noong 21 Disyembre, nakatakda ang pagpirma sa ulat sa 22 Disyembre, alas-singko ng hapon, at ang ratipikasyon sa 23 Disyembre. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -241,6 +241,9 @@ export default function Budget2027() {
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751">
             {t('Conference agreement · 15 December', 'Napagkasunduan ng komite · 15 Disyembre')}
           </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-transparency-portal.senate.gov.ph/schedules">
+            {t('Senate signing and ratification schedule', 'Iskedyul ng pagpirma at ratipikasyon')}
+          </a>
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects">
             {t('Nationwide DPWH amount', 'Pondo ng DPWH sa buong bansa')}
           </a>
@@ -261,7 +264,7 @@ export default function Budget2027() {
           )}</p>
           <p>{t(
             'The Senate version approved on 10 December keeps both amounts. The table and CSV below still compare the executive and House versions. These figures are proposed appropriations. Expenditure has not been verified.',
-            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa ulat ng komite. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
+            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa naunang ulat ng komite sa pananalapi ng Senado. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
           )}</p>
           <p>{t(
             'The Senate retained ₱99 million for the Faraday Drainage Main. Its revised description starts the second segment at 160.148 instead of 000 and keeps the endpoint at 392.033. The first segment still runs from 000 to 424.465.',

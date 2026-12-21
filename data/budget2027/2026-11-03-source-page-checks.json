@@ -414,6 +414,13 @@
         }
       ],
       "finding": "Neither row has a recorded decision in the decision snapshot. The tracker labels 3654 unchanged but supplies no Senate page. Direct Senate verification remains open."
+    },
+    "schedule_check": {
+      "checked": "2026-12-21",
+      "source": "https://budget-transparency-portal.senate.gov.ph/schedules",
+      "scheduled_signing": "2026-12-22T17:00:00+08:00",
+      "scheduled_ratification": "2026-12-23",
+      "finding": "The Senate calendar gives intended dates. Signature, ratification and Faraday conference amounts remain unverified."
     }
   }
 }
