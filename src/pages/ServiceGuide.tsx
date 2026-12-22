@@ -654,6 +654,11 @@ export default function ServiceGuide() {
                             <div className="text-sm font-bold text-gray-700">{fee.label}</div>
                             <div className="mt-1 text-lg font-extrabold text-gray-950">{fee.amount}</div>
                             {fee.note && <p className="mt-1 text-xs leading-relaxed text-gray-500">{fee.note}</p>}
+                            {fee.source && (
+                              <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary-700 underline" href={fee.source.url}>
+                                {fee.source.label}
+                              </a>
+                            )}
                           </div>
                         </div>
                       </div>

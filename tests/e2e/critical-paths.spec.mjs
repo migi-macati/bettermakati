@@ -3324,6 +3324,8 @@ for (const language of ['en', 'fil']) {
     await expect(guide).toContainText(language === 'fil' ? '18 taong gulang' : 'aged 18');
     await expect(guide).toContainText('Income Tax Return');
     await expect(guide).toContainText('(02) 8870-1375');
+    await expect(guide).toContainText(language === 'fil' ? 'Hanggang ₱5,000 ang karagdagang buwis' : 'The additional tax is capped at ₱5,000');
+    await expect(guide.getByRole('link', { name: language === 'fil' ? /Talaan ng buwis/ : /Finance Department tax schedule/ })).toHaveAttribute('href', 'https://www.makati.gov.ph/assets/uploads/downloads/2/48/281/pdf/Taxes%20and%20Fees.pdf#page=1');
     await expect(guide.locator('a[href$="#page=804"]').first()).toBeVisible();
   });
 }

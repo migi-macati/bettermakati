@@ -9,6 +9,7 @@ export interface ServiceRequirement {
 }
 
 export interface ServiceFee {
+  source?: { label: string; url: string };
   label: string;
   amount: string;
   note?: string;
@@ -46,7 +47,7 @@ export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>>
     ],
     fees: [
       { label: 'Pangunahing community tax', amount: '₱5.00' },
-      { label: 'Karagdagang community tax', amount: '₱1.00 kada ₱1,000 ng kita na saklaw ng ordinansa', note: 'May limitasyon ang karagdagang buwis ayon sa ordinansa.' },
+      { label: 'Karagdagang community tax', amount: '₱1.00 kada ₱1,000 ng kita na saklaw ng ordinansa', note: 'Hanggang ₱5,000 ang karagdagang buwis. Hiwalay dito ang ₱5 na pangunahing buwis.', source: { label: 'Talaan ng buwis at bayarin ng Makati, bilang 4', url: 'https://www.makati.gov.ph/assets/uploads/downloads/2/48/281/pdf/Taxes%20and%20Fees.pdf#page=1' } },
     ],
     processingTime: 'Ayon sa charter noong 2023, 1–2 minuto ang pag-check ng form. Tumawag sa (02) 8870-1375 para kumpirmahin ang bayad at oras ng pagtanggap.',
   },
@@ -1704,7 +1705,7 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
     ],
     fees: [
       { label: 'Basic community tax', amount: '₱5.00', note: 'For persons 18 years old and above under the cited city ordinance.' },
-      { label: 'Additional community tax', amount: '₱1.00 per ₱1,000 of applicable income', note: 'Subject to the city ordinance formula and maximum additional community tax.' },
+      { label: 'Additional community tax', amount: '₱1.00 per ₱1,000 of applicable income', note: 'The additional tax is capped at ₱5,000. The ₱5 basic tax is separate.', source: { label: 'Makati Finance Department tax schedule, item 4', url: 'https://www.makati.gov.ph/assets/uploads/downloads/2/48/281/pdf/Taxes%20and%20Fees.pdf#page=1' } },
     ],
     processingTime: 'The 2023 charter allows 1–2 minutes for the teller to check the form. Call (02) 8870-1375 to confirm the amount and counter hours before visiting.',
   },
