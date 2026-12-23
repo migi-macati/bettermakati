@@ -242,10 +242,192 @@
     }
   ],
   "national_table": {
+    "2026": 6793.16,
+    "2027": 7200.19,
     "url": "https://www.dbm.gov.ph/wp-content/uploads/NEP2027/Introduction.pdf#page=1",
     "verified_precision": "PHP billion, two decimal places",
-    "2027": 7200.19,
-    "2026": 6793.16,
     "change_percent": 5.99
+  },
+  "house_second_source_review": {
+    "checked": "2026-11-28",
+    "url": "https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-2r-vol-ic.pdf",
+    "sha256": "0b790d6018db59abab648486c5068108a42ff20a33facc8e21ace0bbedf2d15f",
+    "pdf_pages": [
+      267,
+      273,
+      299,
+      300,
+      322,
+      413
+    ],
+    "stage_status": "unconfirmed",
+    "finding": "The file is labeled second reading by the source. Its cover and all six cited pages carry a third-reading production footer. The second- and third-reading files have different hashes. The stage of this copy requires independent confirmation."
+  },
+  "senate_committee_check": {
+    "checked": "2026-12-07",
+    "stage": "Senate Finance Committee report on HB 10858",
+    "source": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf",
+    "sha256": "8b849fd8661d142ae9b35d35238e8d3d76d688f279ee4fbca9f1a90e90750194",
+    "scope": "Annex A-4, printed and PDF pages 15–16. Two project matches. Unreviewed annex rows remain outside this check.",
+    "rows": [
+      {
+        "project": "Amorsolo Creek revetment, Dela Rosa St. to Gil Puyat Ave.",
+        "printed_page": 15,
+        "pdf_page": 15,
+        "house_php": 85000000,
+        "committee_php": 85000000,
+        "source_endpoints_lat_lon": [
+          [
+            14.558671,
+            121.013936
+          ],
+          [
+            14.560966,
+            121.014653
+          ]
+        ],
+        "location_status": "Endpoints as printed. Alignment and construction footprint unverified."
+      },
+      {
+        "project": "Carmona Pumping Station rehabilitation",
+        "printed_page": 16,
+        "pdf_page": 16,
+        "house_php": 63000000,
+        "committee_php": 63000000,
+        "source_point_lat_lon": [
+          14.5781134,
+          121.0189168
+        ],
+        "location_status": "Indicative barangay polygon intersects Carmona, City of Makati (OBJECTID 59289). Facility survey and footprint unverified.",
+        "boundary_layer": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/Philippine_Administrative_Boundaries/FeatureServer/3"
+      }
+    ],
+    "coverage_note": "Committee-stage amounts only. No additional candidate, enacted allocation, obligation or expenditure. Preserve the existing CSV comparison."
+  },
+  "senate_third_reading": {
+    "checked": "2026-12-10",
+    "bill": "HB 10858",
+    "approved": "2026-12-10",
+    "votes": {
+      "yes": 16,
+      "no": 1,
+      "abstained": 1
+    },
+    "source": "https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority",
+    "project_tables": "Three Senate amounts matched. Separate South Super Highway project remains unmatched in annex A-5.",
+    "dpwh_check": {
+      "checked": "2026-12-12",
+      "manifest": "https://budget-assets.bettergov.ph/senate/2027/versions.json",
+      "version": "r3",
+      "annex": "A-5",
+      "url": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf",
+      "sha256": "746d86a1eb9be52e9bbb093a6709a7b92539a69430df5189fba56cf376af85a3",
+      "pdf_page": 33,
+      "page_note": "The left-hand Page Number column refers to the underlying GAB. Amorsolo follows the 291 marker and Carmona follows 292. No separate annex folio identified.",
+      "rows": [
+        {
+          "project": "Amorsolo Creek revetment, Dela Rosa St. to Gil Puyat Ave.",
+          "house_php": 85000000,
+          "senate_third_reading_php": 85000000
+        },
+        {
+          "project": "Carmona Pumping Station rehabilitation",
+          "house_php": 63000000,
+          "senate_third_reading_php": 63000000
+        }
+      ],
+      "scope": "Two matched rows. Bicameral, enacted, obligation and expenditure amounts unverified. No change to comparison exports or map.",
+      "faraday_review": {
+        "checked": "2026-12-14",
+        "house_source": "https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf",
+        "rows": [
+          {
+            "id": "house-reading:3566",
+            "project": "Faraday Drainage Main",
+            "house_printed_page": 291,
+            "house_pdf_page": 299,
+            "house_php": 99000000,
+            "senate_pdf_page": 33,
+            "senate_php": 99000000,
+            "house_chainage": [
+              "000–424.465",
+              "000–392.033"
+            ],
+            "senate_chainage": [
+              "000–424.465",
+              "160.148–392.033"
+            ]
+          },
+          {
+            "id": "house-reading:3654",
+            "project": "South Super Highway drainage from Faraday Street toward Gil Puyat Avenue",
+            "house_printed_page": 314,
+            "house_pdf_page": 322,
+            "house_php": 28500000,
+            "chainage": "K0006 + 835 to K0007 + 081",
+            "senate_php": null,
+            "status": "unmatched in annex A-5 text; Senate amount unresolved"
+          }
+        ],
+        "scope": "Faraday and both highway chainages checked throughout the annex. No project alignment, bicameral amount or expenditure established.",
+        "annex_a_followup": {
+          "checked": "2026-12-15",
+          "url": "https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a.pdf#page=176",
+          "sha256": "2c69760575dbcd8aec4061d95f8e8abee875dd5090e44f17a356838c482dc32e",
+          "printed_pages": "166–171",
+          "pdf_pages": "176–181",
+          "scope": "DPWH line-by-line amendments, amounts in thousands. No highway row identified from Faraday, South Super Highway, Gil Puyat or K0006 references. Full PDF extraction emitted a stream warning; bounded pages extracted separately. No inference of deletion or zero."
+        }
+      }
+    }
+  },
+  "bicameral_review": {
+    "checked": "2026-12-23",
+    "bill": "HB 10858",
+    "stage": "Conference report signed and both chambers reported to have ratified it on December 23. Presidential approval unverified at 17:00 PHT.",
+    "stage_source": "https://trib.al/QkpQ5Zj",
+    "dpwh_national_php_rounded": 649060000000,
+    "dpwh_source": "https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects",
+    "makati_project_amounts": "Unverified pending conference project tables.",
+    "faraday_tracker_check": {
+      "checked": "2026-12-19",
+      "source": "https://budget-assets.bettergov.ph/bicam/2027/d/department-of-public-works-and-highways.json",
+      "sha256": "8c5757028637ba6939499662fb91e10a3af67d737f7772ccafb0c0404ee294cd",
+      "decision_source": "https://budget.bettergov.ph/api/bicam/2027/state",
+      "decision_snapshot_seq": 38082,
+      "decision_snapshot_sha256": "01f55d96b2ecab00e63bafcc469aa02c9758dbd0ae99242fb8c0ff1b4aab9630",
+      "dpwh_posting": "delayed",
+      "rows": [
+        {
+          "id": "dpwh:house-reading:3566",
+          "tracker_senate_php": 99000000,
+          "senate_pdf_page": 33,
+          "conference_php": null
+        },
+        {
+          "id": "dpwh:house-reading:3654",
+          "tracker_senate_php": 28500000,
+          "senate_pdf_page": null,
+          "house_pdf_page": 322,
+          "nep_pdf_page": 366,
+          "conference_php": null
+        }
+      ],
+      "finding": "Neither row has a recorded decision in the decision snapshot. The tracker labels 3654 unchanged but supplies no Senate page. Direct Senate verification remains open."
+    },
+    "schedule_check": {
+      "checked": "2026-12-21",
+      "source": "https://budget-transparency-portal.senate.gov.ph/schedules",
+      "scheduled_signing": "2026-12-22T17:00:00+08:00",
+      "scheduled_ratification": "2026-12-23",
+      "finding": "The Senate calendar gives intended dates. Signature, ratification and Faraday conference amounts remain unverified."
+    },
+    "december_23_evidence": {
+      "signing": "https://www.abs-cbn.com/news/nation/2026/12/23/bicam-signs-proposed-p7-2-trillion-2027-national-budget-0920",
+      "senate_recording_list": "https://budget-transparency-portal.senate.gov.ph/public/Documents?gaa_year=2027",
+      "house_plenary_report": "https://www.dzrh.com.ph/post/house-ratifies-peso72-trillion-proposed-2027-national-budget",
+      "ratification_corroboration": "https://clockwire.news/story/a1230888-house-senate-ratify-p7-2-trillion-2027-national-budget",
+      "scope": "The official catalogue lists the conference meeting. Ratification is attributed to contemporaneous reporting. No signed project annex located in the inspected catalogue. House IDs 3566 and 3654 retain null conference amounts."
+    }
   }
 }
