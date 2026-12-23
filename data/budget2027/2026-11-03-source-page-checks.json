@@ -382,10 +382,10 @@
     }
   },
   "bicameral_review": {
-    "checked": "2026-12-15",
+    "checked": "2026-12-23",
     "bill": "HB 10858",
-    "stage": "Conference deliberations concluded; chamber ratification and enactment unverified at cutoff.",
-    "stage_source": "https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751",
+    "stage": "Conference report signed and both chambers reported to have ratified it on December 23. Presidential approval unverified at 17:00 PHT.",
+    "stage_source": "https://trib.al/QkpQ5Zj",
     "dpwh_national_php_rounded": 649060000000,
     "dpwh_source": "https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects",
     "makati_project_amounts": "Unverified pending conference project tables.",
@@ -421,6 +421,13 @@
       "scheduled_signing": "2026-12-22T17:00:00+08:00",
       "scheduled_ratification": "2026-12-23",
       "finding": "The Senate calendar gives intended dates. Signature, ratification and Faraday conference amounts remain unverified."
+    },
+    "december_23_evidence": {
+      "signing": "https://www.abs-cbn.com/news/nation/2026/12/23/bicam-signs-proposed-p7-2-trillion-2027-national-budget-0920",
+      "senate_recording_list": "https://budget-transparency-portal.senate.gov.ph/public/Documents?gaa_year=2027",
+      "house_plenary_report": "https://www.dzrh.com.ph/post/house-ratifies-peso72-trillion-proposed-2027-national-budget",
+      "ratification_corroboration": "https://clockwire.news/story/a1230888-house-senate-ratify-p7-2-trillion-2027-national-budget",
+      "scope": "The official catalogue lists the conference meeting. Ratification is attributed to contemporaneous reporting. No signed project annex located in the inspected catalogue. House IDs 3566 and 3654 retain null conference amounts."
     }
   }
 }
