@@ -3329,3 +3329,16 @@ for (const language of ['en', 'fil']) {
     await expect(guide.locator('a[href$="#page=804"]').first()).toBeVisible();
   });
 }
+
+for (const language of ['en', 'fil']) {
+  test('Makatizen Card preparation and office in ' + language, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/makatizen-card');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'en' ? 'before paying for extra copies' : 'bago gumastos para sa dagdag na kopya');
+    await expect(guide).toContainText('(02) 8870-1093');
+    await expect(guide).toContainText('SM Makati');
+    await expect(guide.locator('a[href="https://makati-eboss.ph/files/references/Makati%20Citizens%20Charter%202023.pdf#page=27"]').first()).toBeVisible();
+    await expect(guide.locator('a[href="https://www.mymakatizencard.ph/index.php"]').first()).toBeVisible();
+  });
+}

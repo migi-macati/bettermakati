@@ -32,6 +32,20 @@ export interface ServiceGuideDetail {
 
 // Source, review date and transaction classification come from the same service record.
 export const filipinoServiceDetails: Record<string, Partial<ServiceGuideDetail>> = {
+  'makatizen-card': {
+    sourceLabel: 'Listahan ng dokumento ng Lungsod ng Makati para sa Makatizen Card',
+    whoMayAvail: 'Para ito sa mga residenteng 18 taong gulang pataas na unang beses kukuha ng Makatizen Card.',
+    requirements: [
+      { item: 'Sagutan ang application form. Maghanda ng orihinal at photocopy ng mga dokumento.' },
+      { item: 'Kung walang asawa, maghanda ng certified birth certificate o valid passport. Kung may asawa at civil registry records ang gagamitin, parehong birth certificate at marriage certificate ang nakalista sa checklist ng lungsod. Marriage certificate o valid passport naman ang nasa FAQ ng programa. Tumawag muna bago gumastos para sa dagdag na kopya.' },
+      { item: 'Ihanda ang barangay clearance, updated na COMELEC certification at valid ID na ginamit sa pre-registration. Kasama rin sa listahan ng programa ang isang long brown envelope.' },
+    ],
+    steps: [
+      'Mag-pre-register sa online application ng Makatizen Card. Tingnan sa FAQ ng programa kung ano ang dadalhin para sa verification.',
+      'Para sa tulong sa aplikasyon o follow-up, tumawag sa Makatizen Card Center sa ground floor ng City Hall Building I sa Poblacion. Nasa charter ng lungsod ang (02) 8870-1093.',
+      'Bago bumiyahe, kumpirmahin kung saan ipapakita ang mga dokumento, anong oras bukas ang counter at kailan makukuha ang card. May hiwalay na verification hub sa SM Makati ayon sa FAQ ng programa.',
+    ],
+  },
   'community-tax-certificate': {
     sourceLabel: 'Makati Citizen’s Charter (2023), pahina 804–805 at 812',
     whoMayAvail: 'Para sa mga taga-Makati na 18 taong gulang pataas. Kumuha ng cedula sa lugar na tinitirhan mo.',
@@ -2659,24 +2673,20 @@ export const serviceGuideDetails: Record<string, ServiceGuideDetail> = {
   },
   'makatizen-card': {
     verification: 'partial',
-    sourceLabel: 'City of Makati — Applying for a Makatizen Card',
+    sourceLabel: 'City of Makati, Makatizen Card application checklist',
     sourceUrl: 'https://www.makati.gov.ph/assets/uploads/staticmenu/docs/1581041433613.pdf',
-    lastVerified: '2026-09-23',
+    lastVerified: '2026-12-24',
+    whoMayAvail: 'This checklist covers adult residents applying for their first Makatizen Card.',
     requirements: [
-      { item: 'Fully accomplished Makatizen Card form', whereToSecure: 'Makatizen Card program / city channel' },
-      { item: 'Authenticated or certified true copy of the applicable civil-registry record or valid passport', whereToSecure: 'PSA / Makati Local Civil Registry / DFA' },
-      { item: 'Marriage Certificate if married, where applicable', whereToSecure: 'PSA / Local Civil Registry' },
-      { item: 'Barangay Clearance', whereToSecure: 'Barangay hall' },
-      { item: 'COMELEC Certification', whereToSecure: 'COMELEC' },
-      { item: 'One valid government-issued ID from the list accepted in the city guide', whereToSecure: 'Relevant government issuing office' },
+      { item: 'Complete the application form. Bring originals and photocopies of your documents.' },
+      { item: 'If single, prepare a certified birth certificate or a valid passport. For married applicants using civil records, the city checklist lists both birth and marriage certificates. The program FAQ lists the marriage certificate or a valid passport. Confirm with the center before paying for extra copies.' },
+      { item: 'Prepare your barangay clearance, updated COMELEC certification and the valid ID used for pre-registration. The program FAQ also lists a long brown envelope.' },
     ],
     steps: [
-      'Complete the Makatizen Card application form.',
-      'Prepare the original and photocopy documents required for verification.',
-      'Submit the application through the current Makatizen Card receiving channel.',
-      'Complete identity/document validation and follow the release instruction provided by the program.',
+      'Use the Makatizen Card online application for pre-registration. The program FAQ lists what to bring for document verification.',
+      'For help applying or following up, contact the Makatizen Card Center on the ground floor of City Hall Building I in Poblacion. The city charter lists (02) 8870-1093.',
+      'Before traveling, confirm the location for document verification, counter hours and when to collect the card. The program FAQ lists a separate verification hub at SM Makati.',
     ],
-    notes: ['The cited city guide is older. Confirm the current application site, appointment process and accepted document list before visiting.'],
   }
 };
 

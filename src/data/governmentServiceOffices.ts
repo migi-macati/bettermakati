@@ -19,6 +19,17 @@ export interface GovernmentServiceOffice {
 
 export const governmentServiceOffices: GovernmentServiceOffice[] = [
   {
+    id: 'makatizen-card-center',
+    name: 'Makatizen Card Center',
+    agency: 'Makatizen Card Program',
+    scope: 'In Makati',
+    address: 'Ground floor, Makati City Hall Building I',
+    barangay: 'Poblacion',
+    phone: '(02) 8870-1093',
+    sourceUrl: 'https://makati-eboss.ph/files/references/Makati%20Citizens%20Charter%202023.pdf#page=27',
+    mapsQuery: 'Makatizen Card Center, Makati City Hall Building I, Poblacion',
+  },
+  {
     id: 'makati-bplo',
     name: 'Business Permits and Licensing Office',
     agency: 'Business Permits and Licensing Office',

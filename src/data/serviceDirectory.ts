@@ -690,7 +690,7 @@ export const serviceDirectory: ServiceDirectoryItem[] = [
     type: 'ID',
     agency: 'Makatizen Card Program',
     description: 'Makati resident identification and city-services card.',
-    href: 'https://www.makati.gov.ph/assets/uploads/staticmenu/docs/1581041433613.pdf',
+    href: 'https://www.mymakatizencard.ph/index.php',
     sourceUrl: 'https://www.makati.gov.ph/assets/uploads/staticmenu/docs/1581041433613.pdf',
     keywords: 'makatizen card resident id makati citizen city services identification',
     featured: true,
