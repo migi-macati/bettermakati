@@ -12,13 +12,8 @@ The City of Makati's [Business Permit Application Form](https://www.makati.gov.p
 
 Additional requirements may apply depending on the business.
 
-## Renewal workflow
+## Where to apply
 
-1. Open the current [Business Permit Application Form](https://www.makati.gov.ph/assets/uploads/online_forms/pdf/522/business%20permit%20form%202025%20update1111.pdf).
-2. Prepare the previous permit or assessment record and the preceding year's tax and financial documents listed by the city.
-3. Follow the current BPLO renewal, assessment and payment instructions.
-4. Complete any required fire-safety inspection before renewed permit issuance.
+Bring the documents to counters 10–17 at the Business Permit Office, ground floor of Makati City Hall Building II, 110 F. Zobel Street, Poblacion. The standard 50-minute counter schedule excludes the January renewal period. For inquiries call (02) 8870-1362 or (02) 8870-1359. [City checklist and procedure](https://makati-eboss.ph/) · [BPLO contact](https://makati-eboss.ph/contact-us)
 
-## Fees and deadlines
-
-The amount due and the applicable renewal timetable are controlled by current city rules and the official assessment. Confirm both through the City of Makati before acting.
+Kung walk-in, isumite ang mga dokumento sa counters 10–17. Bayaran sa cashier ang halagang nasa assessment at kunin ang aprubadong permit sa counters 6–9. [Mga dokumento, bayarin at tagal ng proseso](/services/guide/renew-business-permit)

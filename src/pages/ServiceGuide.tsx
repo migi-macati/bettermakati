@@ -18,7 +18,7 @@ import LastReviewed from '../components/ui/LastReviewed';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { serviceDirectory, type ServiceDirectoryItem } from '../data/serviceDirectory';
 import { officesForAgency } from '../data/governmentServiceOffices';
-import { serviceGuideDetails } from '../data/serviceGuideDetails';
+import { filipinoServiceDetails, serviceGuideDetails } from '../data/serviceGuideDetails';
 import { placeRegistryById } from '../data/placeRegistry';
 import NationalServiceHandoff from '../components/services/NationalServiceHandoff';
 import { useBarangayScope, withBarangayScope } from '../hooks/useBarangayScope';
@@ -368,7 +368,7 @@ const standardSteps = (item: ServiceDirectoryItem) => [
 ];
 
 export default function ServiceGuide() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const { barangay } = useBarangayScope();
   const servicesHref = withBarangayScope('/services', barangay?.slug);
@@ -391,7 +391,9 @@ export default function ServiceGuide() {
   }
 
   const offices = officesForAgency(item.agency);
-  const detail = serviceGuideDetails[item.id];
+  const baseDetail = serviceGuideDetails[item.id];
+  const translation = i18n.resolvedLanguage === 'fil' && filipinoServiceDetails[item.id];
+  const detail = baseDetail && translation ? { ...baseDetail, ...translation } : baseDetail;
   const guidance = specialGuidance[item.id] || agencyGuidance[item.agency];
   const prepare = guidance?.prepare || prepareByType[item.type] || prepareByType.Other;
   const steps = guidance?.steps || standardSteps(item);
@@ -652,6 +654,11 @@ export default function ServiceGuide() {
                             <div className="text-sm font-bold text-gray-700">{fee.label}</div>
                             <div className="mt-1 text-lg font-extrabold text-gray-950">{fee.amount}</div>
                             {fee.note && <p className="mt-1 text-xs leading-relaxed text-gray-500">{fee.note}</p>}
+                            {fee.source && (
+                              <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary-700 underline" href={fee.source.url}>
+                                {fee.source.label}
+                              </a>
+                            )}
                           </div>
                         </div>
                       </div>

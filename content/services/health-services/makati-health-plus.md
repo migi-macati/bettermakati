@@ -35,7 +35,9 @@ Read the [official Makati Health Plus guide](https://www.makati.gov.ph/assets/up
 
 ## Where to submit
 
-Submit the application and requirements through the Makati Health Plus / Makati Action Center workflow.
+Get the form and card-specific checklist from your barangay Makati Action Center (MAC) satellite office. Submit the completed application there. For follow-up, use the city program office below.
+
+Sa satellite office ng Makati Action Center sa inyong barangay kunin at isumite ang form. Nasa [gabay sa Yellow Card](/services/guide/yellow-card) ang mga dokumento, bayad, oras ng pagproseso at numero para sa follow-up.
 
 **Makati Health Plus Program Office**  
 Ground Floor, New Building  
@@ -56,3 +58,5 @@ Its published processing components are:
 - 1 day for release.
 
 These are stage times, not a guaranteed end-to-end turnaround. Home visitation, incomplete or illegible requirements, and queueing may add time.
+
+Makati Life Medical Center also publishes its own [Yellow Card coverage and patient contribution guide](https://www.makatilife.com/faqs/faqs-makati-health-plus-program). Para sa saklaw at posibleng babayaran sa Makati Life, tingnan ang gabay ng ospital.

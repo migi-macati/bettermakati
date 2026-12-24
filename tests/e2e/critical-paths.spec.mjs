@@ -1078,7 +1078,7 @@ test('city and barangay long-tail guides expose current transaction details', as
   await expect(page.getByText(/EHS Form No. 110/i)).toBeVisible();
 
   await page.goto(baseURL + '/services/guide/senior-national-id');
-  await expect(page.getByText(/2–3 days for home validation/i)).toBeVisible();
+  await expect(page.getByText(/one day each for printing/i)).toBeVisible();
   await expect(page.getByText(/White Card application form/i).first()).toBeVisible();
 
   await page.goto(baseURL + '/services/guide/peso-job-referral');
@@ -1152,7 +1152,7 @@ test('Saan Ako Lalapit common need reaches the structured PWD guide', async ({ p
   await expect(page).toHaveURL(/\/services\/guide\/pwd-id$/);
   await expect(page.getByText('Partially verified')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Requirements' })).toBeVisible();
-  await expect(page.getByText('Six 1x1 ID pictures', { exact: true })).toBeVisible();
+  await expect(page.getByText('Three 1×1 photos and one 2×2 photo, as listed in the city guide.', { exact: true })).toBeVisible();
 });
 
 test('ecosystem handoffs are mobile-safe with usable touch targets', async ({ page }) => {
@@ -3244,4 +3244,103 @@ for (const language of ['en', 'fil']) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     });
   }
+}
+
+for (const language of ['en', 'fil']) {
+  test(`Yellow Card intake and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/yellow-card');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Magsimula sa satellite office ng Makati Action Center (MAC) sa inyong barangay'
+      : 'Start at your barangay Makati Action Center (MAC) satellite office');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Walang nakasaad na kabuuang tagal'
+      : 'It gives no total wait');
+    await expect(guide).toContainText('8870-1658');
+    await expect(guide).toContainText('8870-1659');
+    await expect(guide.locator('a[href$="/1715048169416.pdf"]').first()).toHaveAttribute('href', /^https:\/\/www\.makati\.gov\.ph\//);
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  test(`PWD ID preparation and follow-up in ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/pwd-id');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? 'Tatlong litrato na 1×1 at isang 2×2' : 'Three 1×1 photos and one 2×2 photo');
+    await expect(guide).toContainText('8870-1638');
+    await expect(guide).toContainText('NCDA Administrative Order 001 (2026)');
+    await expect(guide.locator('a[href$="/1715048740242.pdf"]').first()).toBeVisible();
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  for (const service of ['new-business-permit', 'renew-business-permit']) {
+    test(`Business permit counter and office handoff: ${service}, ${language}`, async ({ page }) => {
+      await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+      await page.goto(baseURL + '/services/guide/' + service);
+      const guide = page.getByRole('main');
+      await expect(guide).toContainText('10–17');
+      await expect(guide).toContainText('6–9');
+      await expect(guide).toContainText('110 F. Zobel');
+      await expect(guide).toContainText('8870-1362');
+      await expect(guide).toContainText(service === 'new-business-permit'
+        ? 'Inspection Division'
+        : language === 'fil' ? 'Enero' : 'January');
+    });
+  }
+}
+
+for (const language of ['en', 'fil']) {
+  test(`Local birth certificate copy handoff: ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/local-civil-registry-copy');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText('Window 4');
+    await expect(guide).toContainText('Window A');
+    await expect(guide).toContainText('8870-1363');
+    await expect(guide).toContainText(language === 'fil'
+      ? 'Dalhin ang claim stub at valid ID'
+      : 'Keep the claim stub and bring it with valid ID');
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  test(`Marriage license checklist and cashier: ${language}`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/marriage-license');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? 'Window 6 o 7' : 'Window 6 or 7');
+    await expect(guide).toContainText('Miscellaneous Taxes Division');
+    await expect(guide).toContainText('₱200');
+    await expect(guide).toContainText(language === 'fil' ? '10 araw' : '10 days');
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  test('Individual cedula preparation and counter in ' + language, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/community-tax-certificate');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'fil' ? '18 taong gulang' : 'aged 18');
+    await expect(guide).toContainText('Income Tax Return');
+    await expect(guide).toContainText('(02) 8870-1375');
+    await expect(guide).toContainText(language === 'fil' ? 'Hanggang ₱5,000 ang karagdagang buwis' : 'The additional tax is capped at ₱5,000');
+    await expect(guide.getByRole('link', { name: language === 'fil' ? /Talaan ng buwis/ : /Finance Department tax schedule/ })).toHaveAttribute('href', 'https://www.makati.gov.ph/assets/uploads/downloads/2/48/281/pdf/Taxes%20and%20Fees.pdf#page=1');
+    await expect(guide.locator('a[href$="#page=804"]').first()).toBeVisible();
+  });
+}
+
+for (const language of ['en', 'fil']) {
+  test('Makatizen Card preparation and office in ' + language, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
+    await page.goto(baseURL + '/services/guide/makatizen-card');
+    const guide = page.getByRole('main');
+    await expect(guide).toContainText(language === 'en' ? 'before paying for extra copies' : 'bago gumastos para sa dagdag na kopya');
+    await expect(guide).toContainText('(02) 8870-1093');
+    await expect(guide).toContainText('SM Makati');
+    await expect(guide.locator('a[href="https://makati-eboss.ph/files/references/Makati%20Citizens%20Charter%202023.pdf#page=27"]').first()).toBeVisible();
+    await expect(guide.locator('a[href="https://www.mymakatizencard.ph/index.php"]').first()).toBeVisible();
+  });
 }
