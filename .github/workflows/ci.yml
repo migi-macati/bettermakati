@@ -37,6 +37,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify repeatable legislation index bytes
+        run: |
+          sha256sum public/data/makati-legislation-index.json src/data/serviceLegislation.generated.json > "$RUNNER_TEMP/legislation.sha256"
+          npm run build:legislation-index
+          sha256sum --check "$RUNNER_TEMP/legislation.sha256"
+
   browser-smoke:
     needs: build
     runs-on: ubuntu-24.04
@@ -57,6 +63,8 @@ jobs:
         run: npm install --no-save @playwright/test@1.55.0 @axe-core/playwright@4.10.2
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Check local homepage traffic budgets
+        run: node scripts/check-homepage-requests.mjs
       - name: Start production preview
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/bettermakati-preview.log 2>&1 &
