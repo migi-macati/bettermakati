@@ -20,13 +20,18 @@ for (const fragment of serviceArchive.fragments) {
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-const immutable = config.headers.find(rule => rule.headers.some(h => h.value.includes('immutable')));
-const hashed = immutable && new RegExp('^' + immutable.source + '$');
-assert(!hashed?.test('/assets/search.js') && !hashed?.test('/locales/en/common.json'));
+// Use this project's Vercel cache rules for the local HTTP journeys.
+const cacheRules = config.headers.flatMap(rule => {
+  const header = rule.headers.find(item => item.key.toLowerCase() === 'cache-control');
+  if (!header) return [];
+  const pattern = rule.source.includes('(') ? new RegExp('^' + rule.source + '$') : null;
+  return [{ matches: path => pattern ? pattern.test(path) : path === rule.source, value: header.value }];
+});
+const cachePolicy = path => cacheRules.find(rule => rule.matches(path))?.value ?? 'max-age=0, must-revalidate';
+assert.match(cachePolicy('/assets/search-AbCd1234.js'), /immutable/);
+assert.doesNotMatch(cachePolicy('/assets/search.js'), /immutable/);
+assert.doesNotMatch(cachePolicy('/locales/en/common.json'), /immutable/);
 const logoPaths = ['/bettermakati-logo-horizontal.svg', '/bettermakati-logo-horizontal-reverse.svg'];
-const exactCacheHeaders = new Map(config.headers.flatMap(rule =>
-  rule.headers.filter(header => header.key === 'Cache-Control').map(header => [rule.source, header.value])
-));
 let responses = [];
 const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
@@ -40,7 +45,7 @@ const server = createServer(async (req, res) => {
     const tag = '"' + createHash('sha256').update(body).digest('hex') + '"';
     const cached = req.headers['if-none-match'] === tag;
     res.setHeader('ETag', tag);
-    res.setHeader('Cache-Control', exactCacheHeaders.get(pathname) ?? (hashed?.test(pathname) ? 'public, max-age=31536000, immutable' : pathname.startsWith('/locales/') ? 'max-age=3600' : 'max-age=0, must-revalidate'));
+    res.setHeader('Cache-Control', cachePolicy(pathname));
     res.setHeader('Content-Type', type);
     if (compressed) res.setHeader('Content-Encoding', 'gzip');
     responses.push({ pathname, bytes: cached ? 0 : body.length });
@@ -50,7 +55,7 @@ const server = createServer(async (req, res) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const url = 'http://127.0.0.1:' + server.address().port;
 try {
-  const journeys = [[390, 'en'], [1440, 'fil']];
+  const journeys = [[390, 'en'], [1440, 'fil'], [390, 'fil'], [1440, 'en']];
   for (const [width, language, serviceWorkers] of ['block', 'allow'].flatMap(mode =>
     journeys.map(([width, language]) => [width, language, mode])
   )) {
@@ -61,7 +66,11 @@ try {
     try {
       const page = await browser.newPage({ viewport: { width, height: 850 }, serviceWorkers });
       await page.addInitScript(lang => localStorage.setItem('i18nextLng', lang), language);
-      for (const phase of ['cold', 'warm', 'search', 'archive']) {
+      // Check opening and returning in all four configurations. The two
+      // established search journeys also exercise incremental archive loading.
+      const exerciseSearch = width === 390 ? language === 'en' : language === 'fil';
+      const phases = exerciseSearch ? ['cold', 'warm', 'search', 'archive'] : ['cold', 'warm'];
+      for (const phase of phases) {
         responses = [];
         if (phase === 'search') {
           const input = page.getByRole('combobox').first();
