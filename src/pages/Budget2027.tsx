@@ -218,8 +218,8 @@ export default function Budget2027() {
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. The committee signed its report on 23 December. The Philippine Daily Inquirer reported that the House and Senate ratified it that afternoon. Presidential approval remained unverified at the 5 PM check. The ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
-            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Nilagdaan ng komite ang ulat nito noong 23 Disyembre. Ayon sa Philippine Daily Inquirer, niratipikahan ito ng Kamara at Senado nang hapong iyon. Hanggang alas-singko ng hapon, wala pang nakumpirmang pag-apruba ng Pangulo. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. The committee signed its report on 23 December. The Philippine Daily Inquirer reported that the House and Senate ratified it that afternoon. On 28 December, DZRH reported that the enrolled bill had reached Malacañang. Presidential approval remained unverified. The ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Nilagdaan ng komite ang ulat nito noong 23 Disyembre. Ayon sa Philippine Daily Inquirer, niratipikahan ito ng Kamara at Senado nang hapong iyon. Iniulat ng DZRH noong 28 Disyembre na nakarating na sa Malacañang ang panukala. Wala pang nakumpirmang pag-apruba ng Pangulo. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -243,6 +243,9 @@ export default function Budget2027() {
           </a>
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.abs-cbn.com/news/nation/2026/12/23/bicam-signs-proposed-p7-2-trillion-2027-national-budget-0920">
             {t('Committee signing, 23 December', 'Pagpirma ng komite, 23 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.dzrh.com.ph/post/reenacted-budget-possible-in-early-2027-as-national-budget-awaits-marcos-signature-recto">
+            {t('DZRH report on submission to Malacañang', 'Ulat ng DZRH sa pagsusumite sa Malacañang')}
           </a>
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://trib.al/QkpQ5Zj">
             {t('Inquirer report on ratification', 'Ulat ng Inquirer sa ratipikasyon')}

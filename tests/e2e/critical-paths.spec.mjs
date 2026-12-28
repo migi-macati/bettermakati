@@ -3009,6 +3009,7 @@ for (const language of ['en', 'fil']) {
       expect(allCsv).not.toContain('1,535.75');
       expect(allCsv).toContain('location_scope');
       await expect(page.locator('main')).toContainText(language === 'en' ? 'House and Senate ratified it' : 'niratipikahan ito ng Kamara at Senado');
+      await expect(page.locator('main')).toContainText(language === 'en' ? 'enrolled bill had reached Malacañang' : 'nakarating na sa Malacañang ang panukala');
       const faradayRows = allCsv.split('\r\n').filter(line => /faraday/i.test(line));
       expect(faradayRows).toHaveLength(2);
       expect(faradayRows.find(line => /drainage main/i.test(line))).toContain('99000000');
