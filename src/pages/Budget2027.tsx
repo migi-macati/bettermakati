@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import SEO from '../components/SEO';
+import sourceChecks from '../../data/budget2027/2026-11-03-source-page-checks.json';
 import { compareProject } from '../lib/budget2027/comparison';
 import { makatiScope } from '../lib/budget2027/scope';
 import {
@@ -25,6 +26,17 @@ const cell = (value: unknown) =>
     .replaceAll('"', '""') +
   '"';
 const linkStyle = 'font-semibold text-primary-800 underline underline-offset-4';
+
+const needsStageNote = (row: Project) =>
+  row.pdf_url.hgab2?.split('#')[0] === sourceChecks.house_second_source_review.url;
+
+const enrolledVolume = sourceChecks.enrolled_volume_review;
+const enrolledEntry = (row: Project) => row.dataset === 'dpwh'
+  ? enrolledVolume.rows.find(entry => entry.id === row.id && entry.house_title === row.title)
+  : undefined;
+const senatePage = (page: number) =>
+  `https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=${page}`;
+const enrolledPage = (page: number) => `${enrolledVolume.url}#page=${page}`;
 
 export default function Budget2027() {
   const { i18n } = useTranslation();
@@ -101,6 +113,11 @@ export default function Budget2027() {
   );
   const money = (value: number | null) =>
     value === null ? missing : pesos(value);
+  const stageNote = t(
+    'Source labels this copy second reading. Its footer says third reading. The stage is unconfirmed.',
+    'Ikalawang pagbasa ang label ng source. Ikatlong pagbasa ang nasa ibaba ng pahina. Hindi pa tiyak ang bersyon.'
+  );
+  const stageLabel = t('House · second reading (unconfirmed)', 'Kamara · ikalawang pagbasa (hindi pa tiyak)');
   const exportCsv = () => {
     const header = [
       'id',
@@ -120,8 +137,12 @@ export default function Budget2027() {
       'location_scope',
       'nep_to_house_third_status',
       'nep_to_house_third_change_php',
+      'house_second_source_note',
+      'enrolled_php', 'enrolled_pdf', 'enrolled_printed_page', 'enrolled_title',
+      'senate_verified_php', 'senate_verified_pdf',
     ];
     const values = rows.map(row => {
+      const enrolled = enrolledEntry(row);
       const source = available.find(p =>
         p.rows.some(r => r.id === row.id && r.dataset === row.dataset)
       )!;
@@ -143,6 +164,13 @@ export default function Budget2027() {
         makatiScope(row),
         compareProject(row).status,
         compareProject(row).delta,
+        needsStageNote(row) ? stageNote : null,
+        enrolled?.amount_php,
+        enrolled && enrolledPage(enrolled.pdf_page),
+        enrolled?.printed_page,
+        enrolled?.enrolled_title,
+        enrolled?.senate_php,
+        enrolled?.senate_pdf_page && senatePage(enrolled.senate_pdf_page),
       ];
     });
     const url = URL.createObjectURL(
@@ -201,14 +229,14 @@ export default function Budget2027() {
         </h1>
         <p>
           {t(
-            'Compare the executive proposal with the available House project records. These figures describe proposed appropriations, not contracts, spending or completed work.',
-            'Ihambing ang panukala ng ehekutibo sa available na House project records. Panukalang alokasyon ang mga halagang ito, hindi kontrata, aktuwal na gastos o natapos na proyekto.'
+            'Compare the executive proposal, House records and enrolled bill for the projects below. These figures describe proposed appropriations, not contracts, spending or completed work.',
+            'Ihambing ang mga halaga sa panukala ng ehekutibo, mga tala ng Kamara at panukalang ipinadala sa Pangulo. Panukalang alokasyon ang mga halagang ito, hindi kontrata, aktuwal na gastos o natapos na proyekto.'
           )}
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate began plenary debate on HB 10858 on 23 November 2026. The House approved it on third reading on 12 October. The project amounts below compare the executive proposal with the House readings. They do not include Senate amendments.',
-            'Sinimulan ng Senado ang debate sa plenaryo sa HB 10858 noong 23 Nobyembre 2026. Inaprubahan ito ng Kamara sa ikatlong pagbasa noong 12 Oktubre. Ang mga halaga sa ibaba ay mula sa panukala ng ehekutibo at sa mga pagbasa ng Kamara. Wala pa rito ang mga amyenda ng Senado.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. The committee signed its report on 23 December. The Philippine Daily Inquirer reported that the House and Senate ratified it that afternoon. On 28 December, DZRH reported that the enrolled bill had reached Malacañang. The Palace confirmed receipt on 28 December. As of 1 January, presidential approval remained unverified. The ₱649.06 billion figure covers DPWH nationwide. On 1 January we matched all 11 retained entries to the enrolled bill. Its cover leaves the Republic Act number blank.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Nilagdaan ng komite ang ulat nito noong 23 Disyembre. Ayon sa Philippine Daily Inquirer, niratipikahan ito ng Kamara at Senado nang hapong iyon. Iniulat ng DZRH noong 28 Disyembre na nakarating na sa Malacañang ang panukala. Kinumpirma ng Palasyo na natanggap nito ang panukala noong 28 Disyembre. Hanggang 1 Enero, wala pang nakumpirmang pag-apruba ng Pangulo. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Noong 1 Enero, itinugma namin ang lahat ng 11 tala sa panukalang ipinadala sa Pangulo. Blangko ang numero ng Republic Act sa pabalat.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -223,9 +251,25 @@ export default function Budget2027() {
           </a>
           <a
             className={linkStyle}
-            href="https://www.pna.gov.ph/article/senate-opens-plenary-debates-on-p72-t-2027-budget"
+            href="https://www.pna.gov.ph/article/senate-passes-2027-budget-sets-basic-services-as-bicam-priority"
           >
-            {t('Opening of Senate debate · 23 November', 'Simula ng debate sa Senado · 23 Nobyembre')}
+            {t('Senate vote · 10 December', 'Botohan sa Senado · 10 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.abs-cbn.com/news/nation/2026/12/15/lawmakers-clear-proposed-p7-2-t-national-budget-after-3rd-bicam-session-0751">
+            {t('Conference agreement · 15 December', 'Napagkasunduan ng komite · 15 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.abs-cbn.com/news/nation/2026/12/23/bicam-signs-proposed-p7-2-trillion-2027-national-budget-0920">
+            {t('Committee signing, 23 December', 'Pagpirma ng komite, 23 Disyembre')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.dzrh.com.ph/post/reenacted-budget-possible-in-early-2027-as-national-budget-awaits-marcos-signature-recto">
+            {t('DZRH report on submission to Malacañang', 'Ulat ng DZRH sa pagsusumite sa Malacañang')}
+          </a>
+          <a className={linkStyle} href={enrolledVolume.stage_source}>{t('Palace statement, 31 December', 'Pahayag ng Palasyo, 31 Disyembre')}</a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://trib.al/QkpQ5Zj">
+            {t('Inquirer report on ratification', 'Ulat ng Inquirer sa ratipikasyon')}
+          </a>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects">
+            {t('Nationwide DPWH amount', 'Pondo ng DPWH sa buong bansa')}
           </a>
           <a
             className={linkStyle}
@@ -237,6 +281,30 @@ export default function Budget2027() {
             )}
           </a>
         </p>
+        <aside className="space-y-2 text-sm" aria-label={t('Senate committee source check', 'Pagsusuri sa ulat ng komite ng Senado')}>
+          <p>{t(
+            'Source check, 7 December 2026. The Senate finance committee retained ₱85 million for the Amorsolo Creek wall between Dela Rosa Street and Gil Puyat Avenue, and ₱63 million for the Carmona pumping station. The annex gives two endpoints for the creek works and one point for the station.',
+            'Pagsusuri noong 7 Disyembre 2026. Pinanatili ng komite sa pananalapi ng Senado ang ₱85 milyon para sa pader sa Amorsolo Creek mula Dela Rosa Street hanggang Gil Puyat Avenue, at ₱63 milyon para sa pumping station sa Carmona. Nasa annex ang dalawang dulo ng bahagi ng creek at isang lokasyon para sa pumping station.'
+          )}</p>
+          <p>{t(
+            'The Senate version approved on 10 December keeps both amounts. The project entries and CSV include the enrolled amounts. These figures are proposed appropriations. Expenditure has not been verified.',
+            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa naunang ulat ng komite sa pananalapi ng Senado. Makikita sa mga tala ng proyekto at sa CSV ang mga halaga sa panukalang ipinadala sa Pangulo. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
+          )}</p>
+          <p>{t(
+            'The Senate retained ₱99 million for the Faraday Drainage Main. Its revised description starts the second segment at 160.148 instead of 000 and keeps the endpoint at 392.033. The first segment still runs from 000 to 424.465.',
+            'Pinanatili ng Senado ang ₱99 milyon para sa Faraday Drainage Main. Sa bagong paglalarawan, sa 160.148 na nagsisimula ang ikalawang bahagi, mula sa dating 000. Sa 392.033 pa rin ito nagtatapos. Ang unang bahagi ay mula 000 hanggang 424.465.'
+          )}</p>
+          <p>{t(
+            'The House listed a separate ₱28.5 million drainage project along South Super Highway from Faraday Street toward Gil Puyat Avenue. We could not match that project in Senate annex A-5. BetterGov lists ₱28.5 million in its Senate column but gives no Senate page for this entry. The enrolled bill lists ₱28.5 million for K0006+835 to K0007+081 and ₱99 million for the separate drainage main with the shorter second segment.',
+            'May hiwalay na ₱28.5 milyon sa bersyon ng Kamara para sa drainage sa South Super Highway mula Faraday Street patungong Gil Puyat Avenue. Hindi namin natukoy ang katumbas na proyekto sa Annex A-5 ng Senado. ₱28.5 milyon ang nasa kolum ng Senado sa BetterGov, pero walang nakasaad na pahina ng Senado para rito. Sa panukalang ipinadala sa Pangulo, ₱28.5 milyon ang para sa K0006+835 hanggang K0007+081. Hiwalay ang ₱99 milyon para sa Faraday Drainage Main na may pinaikling ikalawang bahagi.'
+          )}</p>
+          <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget.bettergov.ph/bicam/2027/approved">{t('BetterGov conference tracker', 'Talaan ng BetterGov sa budget conference')}</a></p>
+          <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf#page=322">{t('House highway drainage entry, printed page 314', 'Drainage sa highway sa bersyon ng Kamara, pahina 314')}</a></p>
+          <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-cr-annex-a4.pdf#page=15">
+            {t('Committee annex A-4, pages 15–16', 'Annex A-4 ng komite, pahina 15–16')}
+          </a>
+          <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=33">{t('Senate third-reading annex A-5, PDF page 33', 'Annex A-5 sa ikatlong pagbasa ng Senado, pahina 33 ng PDF')}</a></p>
+        </aside>
         <nav
           aria-label={t('On this page', 'Sa pahinang ito')}
           className="flex flex-wrap gap-4"
@@ -551,7 +619,9 @@ export default function Budget2027() {
               </p>
             )}
             <ul className="space-y-4">
-              {rows.map(row => (
+              {rows.map(row => {
+                const enrolled = enrolledEntry(row);
+                return (
                 <li
                   key={`${row.dataset}:${row.id}`}
                   className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5"
@@ -582,31 +652,49 @@ export default function Budget2027() {
                     {t('NEP → House third reading: ', 'NEP → House third reading: ')}{comparisonText(row)}
                   </p>
                   <dl className="mt-3 grid gap-4 md:grid-cols-3">
-                    {versions.map(v => (
-                      <div key={v.key}>
-                        <dt className="text-sm text-gray-600">{v.label}</dt>
-                        <dd className="font-semibold">{money(row[v.key])}</dd>
-                        <dd>
-                          {row.pdf_url[v.pdf] && (
-                            <a
-                              className={`${linkStyle} text-sm`}
-                              href={row.pdf_url[v.pdf]!}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {t(
-                                'Open source PDF page',
-                                'Buksan ang pahina sa source PDF'
-                              )}{' '}
-                              · {v.label}
-                            </a>
-                          )}
-                        </dd>
-                      </div>
-                    ))}
+                    {versions.map(v => {
+                      const label = v.pdf === 'hgab2' && needsStageNote(row) ? stageLabel : v.label;
+                      return (
+                        <div key={v.key}>
+                          <dt className="text-sm text-gray-600">{label}</dt>
+                          <dd className="font-semibold">{money(row[v.key])}</dd>
+                          <dd>
+                            {row.pdf_url[v.pdf] && (
+                              <a
+                                className={`${linkStyle} text-sm`}
+                                href={row.pdf_url[v.pdf]!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {t(
+                                  'Open source PDF page',
+                                  'Buksan ang pahina sa source PDF'
+                                )}{' '}
+                                · {label}
+                              </a>
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                    {enrolled && <div>
+                      <dt className="text-sm text-gray-600">{t('Senate third reading', 'Ikatlong pagbasa sa Senado')}</dt>
+                      <dd>{enrolled.senate_pdf_page ? (
+                        <a className={linkStyle} href={senatePage(enrolled.senate_pdf_page)}>
+                          {money(enrolled.senate_php ?? null)} · A-5 (PDF {enrolled.senate_pdf_page})
+                        </a>
+                      ) : t('Senate amount unverified', 'Hindi pa beripikado ang halaga sa Senado')}</dd>
+                    </div>}
+                    {enrolled && <div>
+                      <dt>{t('Enrolled bill', 'Panukalang ipinadala sa Pangulo')}</dt>
+                      <dd className="font-semibold">{money(enrolled.amount_php)}</dd>
+                      {enrolled.enrolled_title !== row.title && <dd lang="en">{enrolled.enrolled_title}</dd>}
+                      <dd><a className={linkStyle} href={enrolledPage(enrolled.pdf_page)}>{t('Volume I-C, printed page', 'Tomo I-C, nakalimbag na pahina')} {enrolled.printed_page} (PDF {enrolled.pdf_page})</a></dd>
+                    </div>}
                   </dl>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             {all.length > 0 && <p className="text-sm">
               {
@@ -658,9 +746,19 @@ export default function Budget2027() {
         </p>
         <p>
           {t(
-            'On 3 November 2026, BetterMakati checked all 32 recorded version amounts for the 11 retained candidates against their linked source PDF pages: 11 House second-reading, 11 House third-reading and 10 NEP amounts. Filmore’s missing NEP match remains unknown, not proof that the project was absent. This does not verify city boundaries or later data revisions. PDF page numbers may differ from printed page numbers.',
-            'Noong 3 November 2026, sinuri ng BetterMakati ang lahat ng 32 nakatalang halaga para sa 11 kandidatong proyekto sa mga naka-link na source PDF page: 11 sa House second reading, 11 sa House third reading at 10 sa NEP. Hindi pa tiyak ang nawawalang NEP match ng Filmore; hindi ito patunay na wala ang proyekto. Hindi nito vine-verify ang hangganan ng lungsod o susunod na pagbabago sa datos. Maaaring magkaiba ang PDF page number at naka-print na page number.'
+            'On 3 November 2026, BetterMakati checked all 32 recorded version amounts for the 11 retained candidates against their linked source PDF pages: 11 from the file labeled House second reading, 11 from House third reading and 10 from the NEP. Filmore’s missing NEP match remains unknown, not proof that the project was absent. This does not verify city boundaries or later data revisions. PDF page numbers may differ from printed page numbers.',
+            'Noong 3 November 2026, sinuri ng BetterMakati ang lahat ng 32 nakatalang halaga para sa 11 kandidatong proyekto sa mga naka-link na source PDF page: 11 sa file na may label na House second reading, 11 sa House third reading at 10 sa NEP. Hindi pa tiyak ang nawawalang NEP match ng Filmore; hindi ito patunay na wala ang proyekto. Hindi nito vine-verify ang hangganan ng lungsod o susunod na pagbabago sa datos. Maaaring magkaiba ang PDF page number at naka-print na page number.'
           )}
+        </p>
+        <p>
+          <strong>{t('Source clarification · 28 November 2026. ', 'Paglilinaw sa source · 28 Nobyembre 2026. ')}</strong>
+          {t(
+            'All six cited pages in the file labeled House second reading use a third-reading footer. We verified the printed amounts. We are still checking which version the House approved on second reading. ',
+            'Ikatlong pagbasa ang nasa ibaba ng anim na pahinang sinipi mula sa file na may label na ikalawang pagbasa. Natiyak namin ang mga halagang nakalimbag. Sinusuri pa namin kung aling bersyon ang inaprubahan ng Kamara sa ikalawang pagbasa. '
+          )}
+          <a className={linkStyle} href={sourceChecks.house_second_source_review.url + '#page=273'}>
+            {t('Inspect the bridge entry on printed page 265 (PDF page 273)', 'Tingnan ang proyekto sa tulay sa pahina 265 (pahina 273 sa PDF)')}
+          </a>
         </p>
         <ul className="space-y-2 text-sm break-words">
           {available.map(r => (
