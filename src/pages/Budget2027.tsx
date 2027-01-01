@@ -30,6 +30,14 @@ const linkStyle = 'font-semibold text-primary-800 underline underline-offset-4';
 const needsStageNote = (row: Project) =>
   row.pdf_url.hgab2?.split('#')[0] === sourceChecks.house_second_source_review.url;
 
+const enrolledVolume = sourceChecks.enrolled_volume_review;
+const enrolledEntry = (row: Project) => row.dataset === 'dpwh'
+  ? enrolledVolume.rows.find(entry => entry.id === row.id && entry.house_title === row.title)
+  : undefined;
+const senatePage = (page: number) =>
+  `https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf#page=${page}`;
+const enrolledPage = (page: number) => `${enrolledVolume.url}#page=${page}`;
+
 export default function Budget2027() {
   const { i18n } = useTranslation();
   const fil = i18n.resolvedLanguage === 'fil';
@@ -130,8 +138,11 @@ export default function Budget2027() {
       'nep_to_house_third_status',
       'nep_to_house_third_change_php',
       'house_second_source_note',
+      'enrolled_php', 'enrolled_pdf', 'enrolled_printed_page', 'enrolled_title',
+      'senate_verified_php', 'senate_verified_pdf',
     ];
     const values = rows.map(row => {
+      const enrolled = enrolledEntry(row);
       const source = available.find(p =>
         p.rows.some(r => r.id === row.id && r.dataset === row.dataset)
       )!;
@@ -154,6 +165,12 @@ export default function Budget2027() {
         compareProject(row).status,
         compareProject(row).delta,
         needsStageNote(row) ? stageNote : null,
+        enrolled?.amount_php,
+        enrolled && enrolledPage(enrolled.pdf_page),
+        enrolled?.printed_page,
+        enrolled?.enrolled_title,
+        enrolled?.senate_php,
+        enrolled?.senate_pdf_page && senatePage(enrolled.senate_pdf_page),
       ];
     });
     const url = URL.createObjectURL(
@@ -212,14 +229,14 @@ export default function Budget2027() {
         </h1>
         <p>
           {t(
-            'Compare the executive proposal with the available House project records. These figures describe proposed appropriations, not contracts, spending or completed work.',
-            'Ihambing ang panukala ng ehekutibo sa available na House project records. Panukalang alokasyon ang mga halagang ito, hindi kontrata, aktuwal na gastos o natapos na proyekto.'
+            'Compare the executive proposal, House records and enrolled bill for the projects below. These figures describe proposed appropriations, not contracts, spending or completed work.',
+            'Ihambing ang mga halaga sa panukala ng ehekutibo, mga tala ng Kamara at panukalang ipinadala sa Pangulo. Panukalang alokasyon ang mga halagang ito, hindi kontrata, aktuwal na gastos o natapos na proyekto.'
           )}
         </p>
         <p className="rounded-lg bg-amber-50 p-3 text-sm">
           {t(
-            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. The committee signed its report on 23 December. The Philippine Daily Inquirer reported that the House and Senate ratified it that afternoon. On 28 December, DZRH reported that the enrolled bill had reached Malacañang. Presidential approval remained unverified. The ₱649.06 billion figure covers DPWH nationwide. The conference amounts for the Makati projects still need verification.',
-            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Nilagdaan ng komite ang ulat nito noong 23 Disyembre. Ayon sa Philippine Daily Inquirer, niratipikahan ito ng Kamara at Senado nang hapong iyon. Iniulat ng DZRH noong 28 Disyembre na nakarating na sa Malacañang ang panukala. Wala pang nakumpirmang pag-apruba ng Pangulo. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Kailangan pang beripikahin ang halaga ng bawat proyekto sa Makati sa ulat ng komite.'
+            'The Senate approved HB 10858 on third reading on 10 December 2026. Sixteen senators voted yes, one voted no and one abstained. The House approved its version on 12 October. The bicameral conference committee finished reconciling the two versions on 15 December. The committee signed its report on 23 December. The Philippine Daily Inquirer reported that the House and Senate ratified it that afternoon. On 28 December, DZRH reported that the enrolled bill had reached Malacañang. The Palace confirmed receipt on 28 December. As of 1 January, presidential approval remained unverified. The ₱649.06 billion figure covers DPWH nationwide. On 1 January we matched all 11 retained entries to the enrolled bill. Its cover leaves the Republic Act number blank.',
+            'Inaprubahan ng Senado ang HB 10858 sa ikatlong pagbasa noong 10 Disyembre 2026. Labing-anim ang bumoto ng oo, isa ang bumoto ng hindi at isa ang nag-abstain. Inaprubahan ng Kamara ang bersyon nito noong 12 Oktubre. Natapos noong 15 Disyembre ang pag-uusap ng komite ng Senado at Kamara para pag-isahin ang dalawang bersyon. Nilagdaan ng komite ang ulat nito noong 23 Disyembre. Ayon sa Philippine Daily Inquirer, niratipikahan ito ng Kamara at Senado nang hapong iyon. Iniulat ng DZRH noong 28 Disyembre na nakarating na sa Malacañang ang panukala. Kinumpirma ng Palasyo na natanggap nito ang panukala noong 28 Disyembre. Hanggang 1 Enero, wala pang nakumpirmang pag-apruba ng Pangulo. Para sa buong bansa ang ₱649.06 bilyong napagkasunduan para sa DPWH. Noong 1 Enero, itinugma namin ang lahat ng 11 tala sa panukalang ipinadala sa Pangulo. Blangko ang numero ng Republic Act sa pabalat.'
           )}
         </p>
         <p className="flex flex-wrap gap-4 text-sm">
@@ -247,6 +264,7 @@ export default function Budget2027() {
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://www.dzrh.com.ph/post/reenacted-budget-possible-in-early-2027-as-national-budget-awaits-marcos-signature-recto">
             {t('DZRH report on submission to Malacañang', 'Ulat ng DZRH sa pagsusumite sa Malacañang')}
           </a>
+          <a className={linkStyle} href={enrolledVolume.stage_source}>{t('Palace statement, 31 December', 'Pahayag ng Palasyo, 31 Disyembre')}</a>
           <a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://trib.al/QkpQ5Zj">
             {t('Inquirer report on ratification', 'Ulat ng Inquirer sa ratipikasyon')}
           </a>
@@ -269,16 +287,16 @@ export default function Budget2027() {
             'Pagsusuri noong 7 Disyembre 2026. Pinanatili ng komite sa pananalapi ng Senado ang ₱85 milyon para sa pader sa Amorsolo Creek mula Dela Rosa Street hanggang Gil Puyat Avenue, at ₱63 milyon para sa pumping station sa Carmona. Nasa annex ang dalawang dulo ng bahagi ng creek at isang lokasyon para sa pumping station.'
           )}</p>
           <p>{t(
-            'The Senate version approved on 10 December keeps both amounts. The table and CSV below still compare the executive and House versions. These figures are proposed appropriations. Expenditure has not been verified.',
-            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa naunang ulat ng komite sa pananalapi ng Senado. Ang mga bersyon ng ehekutibo at Kamara ang makikita sa talahanayan at CSV sa ibaba. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
+            'The Senate version approved on 10 December keeps both amounts. The project entries and CSV include the enrolled amounts. These figures are proposed appropriations. Expenditure has not been verified.',
+            'Pareho ang halaga ng bawat proyekto sa bersyong inaprubahan ng Senado noong 10 Disyembre at sa naunang ulat ng komite sa pananalapi ng Senado. Makikita sa mga tala ng proyekto at sa CSV ang mga halaga sa panukalang ipinadala sa Pangulo. Panukalang pondo ang mga halagang ito. Kailangan pa ng hiwalay na dokumento para malaman kung magkano ang nagastos.'
           )}</p>
           <p>{t(
             'The Senate retained ₱99 million for the Faraday Drainage Main. Its revised description starts the second segment at 160.148 instead of 000 and keeps the endpoint at 392.033. The first segment still runs from 000 to 424.465.',
             'Pinanatili ng Senado ang ₱99 milyon para sa Faraday Drainage Main. Sa bagong paglalarawan, sa 160.148 na nagsisimula ang ikalawang bahagi, mula sa dating 000. Sa 392.033 pa rin ito nagtatapos. Ang unang bahagi ay mula 000 hanggang 424.465.'
           )}</p>
           <p>{t(
-            'The House listed a separate ₱28.5 million drainage project along South Super Highway from Faraday Street toward Gil Puyat Avenue. We could not match that project in Senate annex A-5. BetterGov lists ₱28.5 million in its Senate column but gives no Senate page for this entry. Its decision tracker has no conference amount for either Faraday project as of 19 December.',
-            'May hiwalay na ₱28.5 milyon sa bersyon ng Kamara para sa drainage sa South Super Highway mula Faraday Street patungong Gil Puyat Avenue. Hindi namin natukoy ang katumbas na proyekto sa Annex A-5 ng Senado. ₱28.5 milyon ang nasa kolum ng Senado sa BetterGov, pero walang nakasaad na pahina ng Senado para rito. Hanggang 19 Disyembre, walang nakatalang halaga mula sa komite para sa alinman sa dalawang proyekto sa Faraday sa talaan ng BetterGov.'
+            'The House listed a separate ₱28.5 million drainage project along South Super Highway from Faraday Street toward Gil Puyat Avenue. We could not match that project in Senate annex A-5. BetterGov lists ₱28.5 million in its Senate column but gives no Senate page for this entry. The enrolled bill lists ₱28.5 million for K0006+835 to K0007+081 and ₱99 million for the separate drainage main with the shorter second segment.',
+            'May hiwalay na ₱28.5 milyon sa bersyon ng Kamara para sa drainage sa South Super Highway mula Faraday Street patungong Gil Puyat Avenue. Hindi namin natukoy ang katumbas na proyekto sa Annex A-5 ng Senado. ₱28.5 milyon ang nasa kolum ng Senado sa BetterGov, pero walang nakasaad na pahina ng Senado para rito. Sa panukalang ipinadala sa Pangulo, ₱28.5 milyon ang para sa K0006+835 hanggang K0007+081. Hiwalay ang ₱99 milyon para sa Faraday Drainage Main na may pinaikling ikalawang bahagi.'
           )}</p>
           <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget.bettergov.ph/bicam/2027/approved">{t('BetterGov conference tracker', 'Talaan ng BetterGov sa budget conference')}</a></p>
           <p><a className={`${linkStyle} inline-flex min-h-11 items-center`} href="https://budget-assets.bettergov.ph/hgab/2027/pdf/hb10858-3r-vol-ic.pdf#page=322">{t('House highway drainage entry, printed page 314', 'Drainage sa highway sa bersyon ng Kamara, pahina 314')}</a></p>
@@ -601,7 +619,9 @@ export default function Budget2027() {
               </p>
             )}
             <ul className="space-y-4">
-              {rows.map(row => (
+              {rows.map(row => {
+                const enrolled = enrolledEntry(row);
+                return (
                 <li
                   key={`${row.dataset}:${row.id}`}
                   className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5"
@@ -657,9 +677,24 @@ export default function Budget2027() {
                         </div>
                       );
                     })}
+                    {enrolled && <div>
+                      <dt className="text-sm text-gray-600">{t('Senate third reading', 'Ikatlong pagbasa sa Senado')}</dt>
+                      <dd>{enrolled.senate_pdf_page ? (
+                        <a className={linkStyle} href={senatePage(enrolled.senate_pdf_page)}>
+                          {money(enrolled.senate_php ?? null)} · A-5 (PDF {enrolled.senate_pdf_page})
+                        </a>
+                      ) : t('Senate amount unverified', 'Hindi pa beripikado ang halaga sa Senado')}</dd>
+                    </div>}
+                    {enrolled && <div>
+                      <dt>{t('Enrolled bill', 'Panukalang ipinadala sa Pangulo')}</dt>
+                      <dd className="font-semibold">{money(enrolled.amount_php)}</dd>
+                      {enrolled.enrolled_title !== row.title && <dd lang="en">{enrolled.enrolled_title}</dd>}
+                      <dd><a className={linkStyle} href={enrolledPage(enrolled.pdf_page)}>{t('Volume I-C, printed page', 'Tomo I-C, nakalimbag na pahina')} {enrolled.printed_page} (PDF {enrolled.pdf_page})</a></dd>
+                    </div>}
                   </dl>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             {all.length > 0 && <p className="text-sm">
               {

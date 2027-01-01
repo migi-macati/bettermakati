@@ -429,5 +429,124 @@
       "ratification_corroboration": "https://clockwire.news/story/a1230888-house-senate-ratify-p7-2-trillion-2027-national-budget",
       "scope": "The official catalogue lists the conference meeting. Ratification is attributed to contemporaneous reporting. No signed project annex located in the inspected catalogue. House IDs 3566 and 3654 retain null conference amounts."
     }
+  },
+  "enrolled_volume_review": {
+    "checked": "2027-01-01",
+    "url": "https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf",
+    "sha256": "15789a4b85d7ecd76a740bc1acd94fb72cad5541b37617a836ab2848ff85853f",
+    "pages": 1058,
+    "stage_source": "https://www.gmanetwork.com/news/money/economy/1014234/office-of-the-president-public-services-to-continue-as-marcos-reviews-2027-budget/story/",
+    "scope": "Eleven retained DPWH House title candidates traced to enrolled Volume I-C. Cover has a blank Republic Act number. Missing Senate page means no verified row in reviewed Annex A-5. Neither obligation nor expenditure verified. Earlier dated tracker snapshots are historical.",
+    "rows": [
+      {
+        "id": "house-reading:3575",
+        "house_title": "Rehabilitation of Drainage Structure along Vito Cruz Extension (K0005 + (-018) - K0006 + 000), District I, Makati City, Metro Manila",
+        "enrolled_title": "Rehabilitation of Drainage Structure along Vito Cruz Extension (K0005 + (-018) - K0006 + 000), District I, Makati City, Metro Manila",
+        "office": "Central Office",
+        "amount_php": 100000000,
+        "printed_page": 294,
+        "pdf_page": 300
+      },
+      {
+        "id": "house-reading:3566",
+        "house_title": "Drainage Improvement along Faraday Drainage Main and its Vicinity, Makati City, Chainage 000 - Chainage 424.465, Chainage 000 - Chainage 392.033",
+        "enrolled_title": "Drainage Improvement along Faraday Drainage Main and its Vicinity, Makati City, Chainage 000 - Chainage 424.465, Chainage 160.148 - Chainage 392.033",
+        "office": "Central Office",
+        "amount_php": 99000000,
+        "printed_page": 293,
+        "pdf_page": 299,
+        "senate_pdf_page": 33,
+        "senate_php": 99000000
+      },
+      {
+        "id": "house-reading:3562",
+        "house_title": "Construction of Revetment Wall along Amorsolo Creek (From Dela Rosa St. to Gil Puyat Ave.), District 1, Makati City, Metro Manila",
+        "enrolled_title": "Construction of Revetment Wall along Amorsolo Creek (From Dela Rosa St. to Gil Puyat Ave.), District 1, Makati City, Metro Manila (14.558671, 121.013936 - 14.560966, 121.014653)",
+        "office": "Central Office",
+        "amount_php": 85000000,
+        "printed_page": 293,
+        "pdf_page": 299,
+        "senate_pdf_page": 33,
+        "senate_php": 85000000
+      },
+      {
+        "id": "house-reading:3596",
+        "house_title": "Rehabilitation of Flood Mitigation Facility (Carmona Pumping Station) at Barangay Carmona, District 1, Makati City, Metro Manila",
+        "enrolled_title": "Rehabilitation of Flood Mitigation Facility (Carmona Pumping Station) at Barangay Carmona, District 1, Makati City, Metro Manila (14.5781134, 121.0189168)",
+        "office": "Central Office",
+        "amount_php": 63000000,
+        "printed_page": 294,
+        "pdf_page": 300,
+        "senate_pdf_page": 33,
+        "senate_php": 63000000
+      },
+      {
+        "id": "house-reading:6121",
+        "house_title": "Improvement of Road, Sidewalk and Driveway along Sen. Gil Puyat Avenue (From EDSA towards Osmeña Highway), District 1, Makati City, Metro Manila",
+        "enrolled_title": "Improvement of Road, Sidewalk and Driveway along Sen. Gil Puyat Avenue (From EDSA towards Osmeña Highway), District 1, Makati City, Metro Manila (East Bound - Chainage 2383 - Chainage 4155, West Bound - Chainage 70 - Chainage 1850)",
+        "office": "Central Office",
+        "amount_php": 60000000,
+        "printed_page": 421,
+        "pdf_page": 427,
+        "senate_pdf_page": 78,
+        "senate_php": 60000000
+      },
+      {
+        "id": "house-reading:2954",
+        "house_title": "Makati-Mandaluyong Br. (B04891LZ) along Makati-Mandaluyong Br.",
+        "enrolled_title": "Makati-Mandaluyong Br. (B04891LZ) along Makati-Mandaluyong Br.",
+        "office": "Metro Manila 2nd District Engineering Office",
+        "amount_php": 42200000,
+        "printed_page": 267,
+        "pdf_page": 273
+      },
+      {
+        "id": "house-reading:3659",
+        "house_title": "Construction of Revetment Wall along Estero de Tripa de Gallina, Barangay Palanan (From Casino St. towards Zobel Roxas St.), District 1, Makati City, Metro Manila",
+        "enrolled_title": "Construction of Revetment Wall along Estero de Tripa de Gallina, Barangay Palanan (From Casino St. towards Zobel Roxas St.), District 1, Makati City, Metro Manila (14.559811, 120.998904 - 14.561457, 120.999388)",
+        "office": "Metro Manila 2nd District Engineering Office",
+        "amount_php": 42000000,
+        "printed_page": 320,
+        "pdf_page": 326,
+        "senate_pdf_page": 41,
+        "senate_php": 42000000
+      },
+      {
+        "id": "house-reading:3667",
+        "house_title": "Rehabilitation of Road and Drainage along Chino Roces Avenue (K0007+ 656 - K0008+ 000) (including Sidewalk and Driveway), District 1, Makati City",
+        "enrolled_title": "Rehabilitation of Road and Drainage along Chino Roces Avenue (K0007+ 656 - K0008+ 000) (including Sidewalk and Driveway), District 1, Makati City",
+        "office": "Metro Manila 2nd District Engineering Office",
+        "amount_php": 34000000,
+        "printed_page": 321,
+        "pdf_page": 327
+      },
+      {
+        "id": "house-reading:3654",
+        "house_title": "Construction of Drainage Structure along South Super Highway (K0006 + 835 - K0007 + 081) from Faraday Street towards Gil Puyat Avenue, District 1, Makati City, Metro Manila",
+        "enrolled_title": "Construction of Drainage Structure along South Super Highway (K0006 + 835 - K0007 + 081) from Faraday Street towards Gil Puyat Avenue, District 1, Makati City, Metro Manila",
+        "office": "Metro Manila 2nd District Engineering Office",
+        "amount_php": 28500000,
+        "printed_page": 320,
+        "pdf_page": 326
+      },
+      {
+        "id": "house-reading:3648",
+        "house_title": "Construction of Box Culvert along Filmore Street crossing Calatagan Creek, Barangay Palanan, Makati City, Metro Manila",
+        "enrolled_title": "Construction of Box Culvert along Filmore Street crossing Calatagan Creek, Barangay Palanan, Makati City, Metro Manila 14.55996 , 121.0049",
+        "office": "Metro Manila 1st District Engineering Office",
+        "amount_php": 25000000,
+        "printed_page": 319,
+        "pdf_page": 325
+      },
+      {
+        "id": "house-reading:2843",
+        "house_title": "Makati Div. Channel Br. (B01802LZ) along South Super H-way",
+        "enrolled_title": "Makati Div. Channel Br. (B01802LZ) along South Super H-way",
+        "office": "Metro Manila 2nd District Engineering Office",
+        "amount_php": 16560000,
+        "printed_page": 261,
+        "pdf_page": 267
+      }
+    ]
   }
 }
